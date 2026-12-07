@@ -49,8 +49,26 @@ export function savedVoiceName(saved:unknown,course:string):string{
  void voices;
  return course!=='de'||isSiteVoice(voiceName)?voiceName:'';
 }
-/** The same normalisation is used when the clips are rendered and when they are looked up. */
-export function normalizeSpeechText(text:string){return text.replace(/\s+/g,' ').trim();}
+/** Units after a number are read as their word: the voice model garbled "50 cm" in some voices ("50 Zimmer breit"). */
+const SPOKEN_UNITS:Record<string,string>={cm:'Zentimeter',mm:'Millimeter',km:'Kilometer',kg:'Kilogramm',qm:'Quadratmeter','m²':'Quadratmeter','%':'Prozent','€':'Euro'};
+/** The same normalisation is used when the clips are rendered and when they are looked up: the text as it is read
+ * aloud. Signs the natural voices cannot read are left out or put into words (14 November 2026: "groß ≠ klein" had no
+ * clip at all, because the voice model refuses "≠"; "Wie ist er / es / sie?" lost its last words): pictures (👍) and
+ * "…" and "→" are left out, "≠" and "·" and a " / " between words become a comma, a unit after a number is read as
+ * its word. A page may still pass the text as it is shown; the clip is found by this form. */
+export function normalizeSpeechText(text:string){
+ return text
+  .replace(/[\p{Extended_Pictographic}\p{Emoji_Modifier}\u{FE0F}\u{200D}]/gu,' ')
+  .replace(/[…→]/g,' ')
+  .replace(/(\S)\s*[≠·]\s*(?=\S)/g,'$1, ')
+  .replace(/[≠·]/g,' ')
+  .replace(/([.!?])\s+\/\s+(?=\S)/g,'$1 ')
+  .replace(/(\S)\s+\/\s+(?=\S)/g,'$1, ')
+  .replace(/(\d)\s*(cm|mm|km|kg|qm|m²|%|€)(?![\p{L}\p{N}])/gu,(_,digit:string,unit:string)=>digit+' '+SPOKEN_UNITS[unit])
+  .replace(/\s+/g,' ')
+  .replace(/ ([,.!?])/g,'$1')
+  .trim();
+}
 
 export function parseVoiceManifest(value:unknown):VoiceManifest|null{
  if(!value||typeof value!=='object')return null;

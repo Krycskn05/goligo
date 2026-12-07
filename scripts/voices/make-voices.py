@@ -21,7 +21,6 @@ estimate. VOICE_TIMES=0 skips measuring; VOICE_TIMES_MODEL picks the whisper mod
 the words like small at a third of the time; small is the slower, slightly more thorough choice).
 """
 import difflib
-import hashlib
 import inspect
 import json
 import os
@@ -33,7 +32,9 @@ import time
 
 import numpy as np
 
+import spoken  # beside this script: what the model is given for a text, and the clip ids
 import word_times  # beside this script
+from spoken import readable, speakable
 
 SETTINGS = 'supertonic3-de-speed0.92-steps10-v1'
 VOICES = ['F1', 'F2', 'F3', 'F4', 'F5', 'M1', 'M2', 'M3', 'M4', 'M5']
@@ -43,13 +44,9 @@ BITRATE = 64
 MEASURE_SHARE = 0.92  # measuring in the render pass stops at this share of the budget; rendering gets the rest
 
 
-def speakable(text):
-    """The text the model reads: quotation marks it cannot read are left out (the clip id keeps the full text)."""
-    return re.sub(r'[„“”‚‘’«»"]', '', text).strip()
-
-
 def clip_id(text):
-    return hashlib.sha1(f'{SETTINGS}|{text}'.encode('utf-8')).hexdigest()[:16]
+    """The clip's file name (spoken.py: a text whose spoken form is respelt carries that form in its id)."""
+    return spoken.clip_id(text, SETTINGS)
 
 
 def log(*parts):
@@ -99,7 +96,15 @@ def make_synth(tts, report):
             kwargs['total_steps'] = STEPS
         if 'speed' in params:
             kwargs['speed'] = SPEED
-        result = tts.synthesize(text, **kwargs)
+        try:
+            result = tts.synthesize(text, **kwargs)
+        except ValueError as error:
+            # A sign the model does not know: read the text without it instead of leaving the text without a clip.
+            cleaned = readable(text)
+            if 'unsupported' not in str(error).lower() or not cleaned or cleaned == text:
+                raise
+            report.setdefault('unreadable', {})[text[:60]] = str(error)[:120]
+            result = tts.synthesize(cleaned, **kwargs)
         return result[0] if isinstance(result, tuple) else result
 
     return synth

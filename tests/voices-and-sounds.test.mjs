@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {test} from 'node:test';
 import {createRequire} from 'node:module';
-import {execFileSync} from 'node:child_process';
+import {execFileSync,spawnSync} from 'node:child_process';
 import {mkdtempSync,readFileSync,existsSync} from 'node:fs';
 import {tmpdir} from 'node:os';
 import {join} from 'node:path';
@@ -183,4 +183,59 @@ test('the voice list covers each greeting, the speech pages and the deploy step'
  const shared=readFileSync('app/study-shared.tsx','utf8');
  assert.ok(shared.includes('createClipPlayer()')&&shared.includes('SPEECH_CHANGED'));
  assert.ok(existsSync('.github/workflows/sesler.yml'),'the voice workflow exists');
+});
+
+// The spoken form (14 November 2026, the learner asked to find what is missing in the voices): six words of the Kelime
+// Kasası ("groß ≠ klein" …) had no natural clip at all — the voice model refuses "≠" —, "50 cm" came out garbled in some
+// voices and a " / " between words was swallowed. lib/site-voices.ts `normalizeSpeechText` now gives the text as it is
+// read; the pages still pass the text as it is shown.
+test('the spoken form leaves out signs the voices cannot read and reads units as words',()=>{
+ const say=voices.normalizeSpeechText;
+ const cases={
+  'groß ≠ klein':'groß, klein',
+  'gestreift · kariert · gemustert':'gestreift, kariert, gemustert',
+  'fragen → gefragt · finden → gefunden · schreiben → geschrieben':'fragen gefragt, finden gefunden, schreiben geschrieben',
+  'Ich putze nicht gern. 👎':'Ich putze nicht gern.',
+  'Ich spiele gern Tischtennis. 👍':'Ich spiele gern Tischtennis.',
+  'Welche Sprachen …?':'Welche Sprachen?',
+  'Mein Name ist …':'Mein Name ist',
+  'der Koch / die Köchin':'der Koch, die Köchin',
+  'Wie ist er / es / sie?':'Wie ist er, es, sie?',
+  'Ja, richtig! / Nein, leider falsch.':'Ja, richtig! Nein, leider falsch.',
+  'Und Ihnen? / Und dir?':'Und Ihnen? Und dir?',
+  'Er ist 50 cm breit.':'Er ist 50 Zentimeter breit.',
+  'Wie hoch ist der Schrank? – Er ist 180 cm hoch.':'Wie hoch ist der Schrank? – Er ist 180 Zentimeter hoch.',
+  '5 kg, 100 %, 3 €':'5 Kilogramm, 100 Prozent, 3 Euro',
+ };
+ for(const [shown,read] of Object.entries(cases)){assert.equal(say(shown),read,shown);assert.equal(say(read),read,'the spoken form stays as it is: '+read);}
+ // What needs no help is not touched: a comma at the end, a dash, numbers, a word that only looks like a unit.
+ for(const same of ['Liebe Mila,','Was kostet der Herd? – Er kostet 40 Euro.','Um 8 Uhr 30.','Topf, m – der Topf','und/oder','Das kostet 5 Euro.'])assert.equal(say(same),same,same);
+ assert.equal(say('12 kmweit'),'12 kmweit','a unit is a whole word');
+ const sabine=voices.siteVoiceById('site:F1');
+ // The text as it is shown finds the clip of its spoken form …
+ const fresh=voices.parseVoiceManifest({version:5,voices:['F1'],clips:{'groß, klein':'0123456789abcdef','Er ist 50 Zentimeter breit.':'fedcba9876543210'}});
+ assert.equal(voices.siteClipUrl(sabine,'groß ≠ klein',fresh),'/voices/F1/0123456789abcdef.mp3');
+ assert.equal(voices.siteClipUrl(sabine,'groß, klein',fresh),'/voices/F1/0123456789abcdef.mp3','the lesson says it with a comma: the same clip');
+ assert.equal(voices.siteClipUrl(sabine,'Er ist 50 cm breit.',fresh),'/voices/F1/fedcba9876543210.mp3');
+ // … and a clip list from before the change (its keys as the texts were shown) keeps working until the new clips are there.
+ const before=voices.parseVoiceManifest({version:4,voices:['F1'],clips:{'Er ist 50 cm breit.':'0123456789abcdef','der Koch / die Köchin':'fedcba9876543210'}});
+ assert.equal(voices.siteClipUrl(sabine,'Er ist 50 cm breit.',before),'/voices/F1/0123456789abcdef.mp3');
+ assert.equal(voices.siteClipUrl(sabine,'der Koch / die Köchin',before),'/voices/F1/fedcba9876543210.mp3');
+});
+
+test('no text of the voice list holds a sign the voice model refuses or misreads',()=>{
+ const texts=JSON.parse(execFileSync(process.execPath,['scripts/voices/list-texts.cjs'],{encoding:'utf8',env:{...process.env,STUDY_CHECK_DIR:compiled}}));
+ const odd=texts.filter(text=>/[≠→·…]|\p{Extended_Pictographic}|\d\s*cm(?![\p{L}\p{N}])|\s\/\s/u.test(text));
+ assert.deepEqual(odd,[],'these texts would be left without a clean clip');
+ // The six opposites of the Kelime Kasası are read like in Lektion 4 (one clip for both).
+ for(const pair of ['groß, klein','jung, alt','neu, alt','lang, kurz','dick, dünn','schlank, dick'])assert.ok(texts.includes(pair),pair);
+});
+
+test('the rules for what the voice model is given pass their own check (python3 where available)',t=>{
+ const run=spawnSync('python3',['-I','scripts/voices/spoken.py','--self-test'],{encoding:'utf8'});
+ if(run.error&&run.error.code==='ENOENT'){t.skip('python3 is not installed');return;}
+ assert.equal(run.status,0,run.stderr||run.stdout);
+ assert.match(run.stdout,/"self_test": "ok"/);
+ const maker=readFileSync('scripts/voices/make-voices.py','utf8');
+ assert.ok(maker.includes('spoken.clip_id(text, SETTINGS)')&&maker.includes('readable(text)'),'make-voices.py uses the rules');
 });

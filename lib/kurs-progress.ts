@@ -9,11 +9,17 @@ import type {L1AScoreMap} from './willkommen-progress';
  */
 export const k21PartKeys:Record<KursPartId,{scores:string;step:string}>={
  a:{scores:'lernkoko-a21l1a-scores',step:'lernkoko-a21l1a-step'},
+ b:{scores:'lernkoko-a21l1b-scores',step:'lernkoko-a21l1b-step'},
+ c:{scores:'lernkoko-a21l1c-scores',step:'lernkoko-a21l1c-step'},
+ d:{scores:'lernkoko-a21l1d-scores',step:'lernkoko-a21l1d-step'},
 };
 /** The part the learner opened last. */
 export const K21_PART_KEY='lernkoko-a21l1-part';
 /** What the percentages count: the scored exercises, the teaching steps and Konuş (lib/progress-core.ts `lessonItems`). */
-export const k21PartCounted:Record<KursPartId,{id:string;total:number}[]>={a:lessonItems(kursScored.a,kursParts.a.steps)};
+export const k21PartCounted:Record<KursPartId,{id:string;total:number}[]>={
+ a:lessonItems(kursScored.a,kursParts.a.steps),b:lessonItems(kursScored.b,kursParts.b.steps),
+ c:lessonItems(kursScored.c,kursParts.c.steps),d:lessonItems(kursScored.d,kursParts.d.steps),
+};
 
 export function readK21Scores(part:KursPartId):L1AScoreMap{
  try{const value=JSON.parse(localStorage.getItem(k21PartKeys[part].scores)??'{}');return value&&typeof value==='object'?value as L1AScoreMap:{};}catch{return {};}
@@ -45,4 +51,4 @@ export function kursLessonProgress(all:Partial<Record<KursPartId,L1AScoreMap>>):
  for(const part of kursPartOrder)for(const [id,score] of Object.entries(all[part]??{}))scores[part+':'+id]=score;
  return progressOf(list,scores);
 }
-export function readKursLessonProgress():TopicProgress{return kursLessonProgress({a:readK21Scores('a')});}
+export function readKursLessonProgress():TopicProgress{return kursLessonProgress({a:readK21Scores('a'),b:readK21Scores('b'),c:readK21Scores('c'),d:readK21Scores('d')});}

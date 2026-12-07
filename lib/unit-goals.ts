@@ -87,6 +87,10 @@ export const unitGoalsById:Record<string,string[]>={
   'Grupta görev paylaş: **Wer schreibt? – Ich kann schreiben.**',
   'Etkinlik sor: **Was? Wo? Wann? Wie oft? Wie lange? Mit wem?**',
   'Gramer: fiil hep 2. yerde: **Am Wochenende gehe ich spazieren.** · **gern – kann gut – lieber**',
+  'Duygularını söyle ve ilk gününü anlat: **Ich war neugierig und ein bisschen nervös. Ich bin früh aufgestanden.**',
+  'Partizip II: **be-, er-, ver-** ve **-ieren** ile ge- yok: **begrüßt · verstanden · telefoniert** · karışık fiiller: **gekannt · gewusst**',
+  'Kaç kişi? **alle · viele · einige · niemand** · gruba rica: **Macht bitte das Licht aus!** · kurallar: **Man muss … · Man darf nicht …**',
+  'Resimli bir hikâye anlat: **Zuerst … Dann … Am Ende …** · **ist gelaufen · hat getrunken** · **-lich** mi **-ig** mi?',
  ],
 };
 export const unitGoalsFor=(unitId:string)=>unitGoalsById[unitId]??[];

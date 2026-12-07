@@ -1,32 +1,36 @@
 /**
  * A2.1 · Lektion 1 „Unser neuer Kurs“ — the first unit of the A2.1 course (the learner asked, 7 December 2026: "the same
  * rules as before": words first, then the topics, the exercises and a test, after the learner's book but in our own
- * words and with the site's people, strongly memorisation-focused). Teil A is ready; B–D follow when the learner sends
- * their pages. The part is data (lib/kurs-a.ts, shapes in lib/kurs-types.ts) drawn by app/kurs-steps.tsx.
+ * words and with the site's people, strongly memorisation-focused): Teil A – Sagen wir du oder Sie?, B – Wie war der
+ * erste Tag?, C – Alle sind herzlich willkommen!, D – Erzähl doch eine Geschichte. (with „Alles klar?“ over the unit).
+ * The parts are data (lib/kurs-a.ts … kurs-d.ts, shapes in lib/kurs-types.ts) drawn by app/kurs-steps.tsx.
  */
 import {unitGoalsFor} from './unit-goals';
 import {sayText,type SayItem} from './willkommen-course';
 import type {ChoiceLine} from './stadt-course';
 import {T,kursTurkish,wordSay,lineText,partScored,type Block,type KursPart,type KursStep} from './kurs-types';
 import {partA} from './kurs-a';
+import {partB} from './kurs-b';
+import {partC} from './kurs-c';
+import {partD} from './kurs-d';
 
 export const KURS_PATH='/a2-1/unser-neuer-kurs';
 export const KURS_UNIT='a21-01';
-/** The parts of the unit that are ready (Teil A; B–D later). */
-export type KursPartId='a';
-export const kursPartOrder:KursPartId[]=['a'];
-export const kursPartList:KursPart[]=[partA];
+/** The parts of the unit: Teil A–D. */
+export type KursPartId='a'|'b'|'c'|'d';
+export const kursPartOrder:KursPartId[]=['a','b','c','d'];
+export const kursPartList:KursPart[]=[partA,partB,partC,partD];
 // The exercises' kickers ("Alıştırma 1 · Kurskette") are Turkish too: noted for the packs like the rest.
 for(const part of kursPartList)for(const step of part.steps)if(step.kicker&&/Alıştırma|Konu/.test(step.kicker))T(step.kicker);
-export const kursParts:Record<KursPartId,KursPart>={a:partA};
+export const kursParts:Record<KursPartId,KursPart>={a:partA,b:partB,c:partC,d:partD};
 export const isKursPart=(id:string):id is KursPartId=>id in kursParts;
 /** What the unit teaches (the contents page's left page): lib/unit-goals.ts. */
 export const kursGoals=unitGoalsFor(KURS_UNIT);
 /** The scored steps of every part (exercises and the test). */
-export const kursScored:Record<KursPartId,{id:string;total:number}[]>={a:partScored(partA)};
+export const kursScored:Record<KursPartId,{id:string;total:number}[]>={a:partScored(partA),b:partScored(partB),c:partScored(partC),d:partScored(partD)};
 const wordCount=(part:KursPart)=>part.steps.filter(step=>step.kind==='teach').flatMap(step=>step.blocks??[]).reduce((n,block)=>n+(block.t==='list'||block.t==='cards'?block.words.length:0),0);
 /** The words a part teaches (its cards and word lists), for the contents page. */
-export const kursWordCount:Record<KursPartId,number>={a:wordCount(partA)};
+export const kursWordCount:Record<KursPartId,number>={a:wordCount(partA),b:wordCount(partB),c:wordCount(partC),d:wordCount(partD)};
 /** The step groups of a part: the teaching steps, the exercises, the test and Konuş (cover and end belong to none). */
 export function kursGroups(part:KursPart){
  const ids=(kind:string)=>part.steps.filter(step=>step.kind===kind).map(step=>step.id);
@@ -61,7 +65,7 @@ function stepTexts(step:KursStep,add:(item:SayItem|undefined)=>void){
  const exercise=step.exercise;
  if(exercise)switch(exercise.type){
   case 'quiz':exercise.items.forEach(item=>{add(item.listen);add(item.say??item.options[0]);});break;
-  case 'choice':exercise.lines.forEach(line=>add(choiceSay(line)));exercise.listen?.forEach(add);break;
+  case 'choice':exercise.lines.forEach(line=>{if(line.prompt)add({text:line.prompt,who:line.promptWho});add(choiceSay(line));});exercise.listen?.forEach(add);break;
   case 'gaps':exercise.say.forEach(add);exercise.lines.forEach(line=>add(line.say));break;
   case 'write':exercise.rows.forEach(row=>add(row.say));break;
   case 'own':exercise.prompts.forEach(prompt=>add(prompt.question));break;

@@ -20,9 +20,9 @@ test('A2.1 is a level of its own with Lektion 1; the unit card opens the page an
  assert.ok(goals.unitGoalsFor('a21-01').length>=6);assert.deepEqual(course.kursGoals,goals.unitGoalsFor('a21-01'));
 });
 
-test('Teil A: every step id once, words → topics → exercises → test → Konuş → end',()=>{
- assert.deepEqual(course.kursPartList.map(part=>part.id),['a']);
- assert.equal(course.kursPartList[0].title,'Sagen wir du oder Sie?');
+test('Teil A–D: every step id once, words → topics → exercises → test → Konuş → end',()=>{
+ assert.deepEqual(course.kursPartList.map(part=>part.id),['a','b','c','d']);
+ assert.deepEqual(course.kursPartList.map(part=>part.title),['Sagen wir du oder Sie?','Wie war der erste Tag?','Alle sind herzlich willkommen!','Erzähl doch eine Geschichte.']);
  const order=['cover','teach','exercise','test','speak','end'];
  for(const part of course.kursPartList){
   const ids=part.steps.map(step=>step.id);assert.equal(new Set(ids).size,ids.length,part.id+': unique ids');
@@ -39,7 +39,10 @@ test('Teil A: every step id once, words → topics → exercises → test → Ko
  }
  const all=JSON.stringify(course.kursPartList);
  for(const piece of ['Wie heißen Sie?','Wie geht es Ihnen?','Wie heißt ihr?','seit drei Monaten','Sagen wir du oder Sie?','Das ist mir egal.','Ich möchte lieber Sie sagen.','Wollen wir uns duzen?',
-  'Das ist bei mir anders.','Ich auch nicht.','Wer schreibt?','Wie schreibt man','Wie oft','Mit wem','Englisch spreche ich gut.','Ich kann gut kochen.','Stellen Sie sich vor.','Hängen Sie die Plakate auf.'])assert.ok(all.includes(piece),piece);
+  'Das ist bei mir anders.','Ich auch nicht.','Wer schreibt?','Wie schreibt man','Wie oft','Mit wem','Englisch spreche ich gut.','Ich kann gut kochen.','Stellen Sie sich vor.','Hängen Sie die Plakate auf.',
+  'Ich war neugierig und ein bisschen nervös.','Die Lehrerin hat uns freundlich begrüßt.','Das habe ich nicht gewusst.','Ich habe noch niemanden gekannt.','telefonieren → telefoniert','Am Nachmittag habe ich eine Schifffahrt',
+  'Alle sind herzlich willkommen!','Niemand macht gern Grammatik-Übungen!','Macht bitte das Licht aus!','Man darf im Büro nicht rauchen.','Bitte zieht die Schuhe aus.',
+  'Zuerst ist Yasemin schnell aus dem Haus gegangen.','Sie ist zur Haltestelle gelaufen.','Am Ende war Yasemin glücklich.','langweilig','Erzähl doch mal!'])assert.ok(all.includes(piece),piece);
 });
 
 test('every exercise can be solved: the right answer is among the options, every pattern takes its example',()=>{
@@ -56,7 +59,7 @@ test('every exercise can be solved: the right answer is among the options, every
    const own=part.steps.find(item=>item.exercise?.type==='own'&&item.exercise.key===row.own.key);assert.ok(own,where+': Konuş reads the own sentences of its part');
    assert.equal(String(own.exercise.prompts[row.own.index].pattern),String(row.own.pattern),where+': the same pattern as the exercise');}
  }
- assert.ok(course.kursScored.a.every(item=>item.total>0));
+ for(const id of ['a','b','c','d'])assert.ok(course.kursScored[id].every(item=>item.total>0),id);
 });
 
 test('only the right answer is read after an answer: never a Turkish text, never the question',()=>{
@@ -83,12 +86,15 @@ test('every Turkish text of A2.1 Lektion 1 is in the English, Arabic, Ukrainian 
  const german=text=>[...text.replace(/\*\*[^*]+\*\*/g,'').matchAll(/\*(?!\*)[^*\s][^*]*\*(?!\*)|~[^~]+~|\[(?:der|die|das)\]/g)].map(m=>m[0]).sort().join(' | ');
  for(const id of languages)for(const text of texts){assert.equal(marks(packs[id][text]),marks(text),id+' {marks}: '+text);assert.equal(german(packs[id][text]),german(text),id+' German parts: '+text);}
  // A word shown as a question must not give its German answer away in the German help.
- for(const [text,answer] of [['ortak nokta',/Gemeinsamkeit/],['ayakkabı numarası',/Schuhgröße/],['„Benim için fark etmez.“',/egal/],['„Kim yazıyor?“',/schreibt/],['„üç aydır“',/Monat/]])
+ for(const [text,answer] of [['ortak nokta',/Gemeinsamkeit/],['ayakkabı numarası',/Schuhgröße/],['„Benim için fark etmez.“',/egal/],['„Kim yazıyor?“',/schreibt/],['„üç aydır“',/Monat/],
+  ['meraklı',/neugierig/],['„meraklı“',/neugierig/],['mutlu',/glücklich/],['emin olmayan, kararsız',/unsicher/],['neyse ki',/Glück/],['„neyse ki“',/Glück/],['bilmek (bilgi)',/wissen/],['„Biraz gergindim.“',/nervös/],
+  ['etkinlik',/Veranstaltung/],['„etkinlik“',/Veranstaltung/],['semt, mahalle',/Viertel/],['boş',/leer/],['tavsiye, öğüt',/\bRat\b/],['12 kişiden 12’si geldi:',/Alle/],
+  ['otobüsü kaçırmak',/verpass/],['durak',/Haltestelle/],['sonunda',/Ende/],['anahtar',/Schlüssel/],['„sıkıcı“: doğru yazım hangisi?',/langweil/],['„güler yüzlü“: doğru yazım hangisi?',/freundlich/]])
   assert.ok(!answer.test(packs.de[text]),'de gives the answer away: '+text+' → '+packs.de[text]);
 });
 
 test('our own texts with the site\'s people; the teacher has no picture',()=>{
- const source=read('lib/kurs-a.ts');
+ const source=['a','b','c','d'].map(id=>read('lib/kurs-'+id+'.ts')).join('\n');
  for(const name of ['Lucian','Eli','Kenta','Abe','Omar \\+ Asanah','Asanah','Madalo','Anisha','Luisa'])assert.ok(!new RegExp('\\b'+name+'\\b').test(source),name);
  const cast=new Set(course.kursPartList.flatMap(part=>part.steps.flatMap(step=>[...(step.cover?.cast??[]),...(step.blocks??[]).flatMap(block=>block.t==='talk'?block.lines.map(line=>line.who):block.t==='rows'&&block.who?[block.who]:[]),...(step.speak??[]).map(row=>row.who)])));
  assert.ok(cast.size>=7,'the site\'s people');
@@ -110,10 +116,29 @@ test('pictures: the learner\'s 3D pictures exist (640 × 480), the cover is 960 
 
 test('progress: kept in the browser, travels with the account as lesson a21l1; the own sentences stay on the device',()=>{
  assert.ok(sync.SYNC_LESSONS.includes('a21l1'));
- for(const key of [progress.k21PartKeys.a.scores,progress.k21PartKeys.a.step,progress.K21_PART_KEY,'lernkoko-a21l1a-run'])assert.equal(sync.syncLessonOf(key),'a21l1',key);
- assert.equal(sync.syncLessonOf('lernkoko-a21l1a-own'),null);
+ for(const id of ['a','b','c','d']){
+  for(const key of [progress.k21PartKeys[id].scores,progress.k21PartKeys[id].step,'lernkoko-a21l1'+id+'-run'])assert.equal(sync.syncLessonOf(key),'a21l1',key);
+  assert.equal(sync.syncLessonOf('lernkoko-a21l1'+id+'-own'),null,id+': the own sentences stay on the device');
+ }
+ assert.equal(sync.syncLessonOf(progress.K21_PART_KEY),'a21l1');
  assert.equal(sync.syncLessonOf('lernkoko-l5a-scores'),'l5','Lektion 5 stays l5');assert.equal(sync.syncLessonOf('lernkoko-l1a-scores'),'l1','Lektion 1 stays l1');
  const empty=progress.kursLessonProgress({});assert.equal(empty.percent,0);assert.ok(empty.total>40);
  assert.equal(place.placePath('kurs'),'/a2-1/unser-neuer-kurs');assert.equal(place.placeUnit.kurs,'a21-01');
  assert.equal(place.lessonStepHref('kurs','a','test'),'/a2-1/unser-neuer-kurs?adim=test');
+});
+
+test('Teil A → B → C → D: each part leads to the next, D ends the unit with „Alles klar?“ over the whole of Lektion 1',()=>{
+ const parts=course.kursPartList;
+ for(let i=0;i<parts.length;i++){
+  const end=parts[i].steps.find(step=>step.kind==='end').end;
+  if(i<parts.length-1)assert.deepEqual(end.next,{part:parts[i+1].id,title:parts[i+1].title},parts[i].id);else assert.equal(end.next,undefined);
+ }
+ const d=course.kursParts.d;const test=d.steps.find(step=>step.kind==='test');
+ assert.equal(test.title,'Alles klar?');assert.ok(test.test.length>=15);
+ const all=JSON.stringify(test.test);
+ for(const piece of ['heißen','seit','nervös','gewusst','begrüßt','Nachbarschaftshaus','Macht','ist','hat','langweilig'])assert.ok(all.includes(piece),'Alles klar? asks about '+piece);
+ assert.ok(d.steps.some(step=>step.id==='wiederholung'),'a review of the whole unit before the test');
+ // Teil B, C and D show the learner's pictures: every card has one, and every scene of the story is a picture quiz item.
+ for(const words of [load('kurs-b').wordsB,load('kurs-c').wordsC,load('kurs-d').wordsD])for(const word of words)assert.ok(word.pic,word.de);
+ const quiz=d.steps.find(step=>step.id==='was-passiert').exercise;assert.equal(quiz.items.length,8);assert.ok(quiz.items.every(item=>item.pic));
 });

@@ -13,7 +13,7 @@ import {Say,Note,Heading,Portrait,Tx,FeedbackLine,scoreFeedback,useSelfCheck,sel
 import {ut,utBeside,utLang} from '@/lib/unit-i18n';
 
 /**
- * A2.1 · Lektion 1 „Unser neuer Kurs“: one view for every step, drawn from the data (lib/kurs-a.ts) with the pieces of
+ * A2.1 · Lektion 1 „Unser neuer Kurs“: one view for every step of Teil A–D, drawn from the data (lib/kurs-a.ts … kurs-d.ts) with the pieces of
  * Lektion 1–5 and 15 (the same look as Lektion 5: l1a-*, l15-*, l2-*, l5-*; copied from app/alltag-steps.tsx). The page
  * around it is app/kurs-study.tsx. Every person is read with their own site voice; after an answer only the right
  * answer is read, never the question.
@@ -85,7 +85,7 @@ function Cover({step,badge,partTitle}:{step:KursStep;badge:string;partTitle:stri
 }
 function End({kursStep:step,part,badge,progress,onGo,onPart,language}:StepProps&{kursStep:KursStep;part:PartId;badge:string}){
  const end=step.end;if(!end)return null;
- const firstExercise=kursParts[part as 'a'].steps.findIndex(item=>item.kind==='exercise');
+ const firstExercise=kursParts[part].steps.findIndex(item=>item.kind==='exercise');
  return <>
   <p className="kicker">{ut('Bitti')}</p>
   <Heading>{ut('Lektion 1{badge} tamam! 🎉',{badge})}</Heading>

@@ -33,9 +33,10 @@ import {OneScreenStep,oneScreenDesign} from './paged-step';
 
 /**
  * A2.1 · Lektion 1 „Unser neuer Kurs“ (the learner asked, 7 December 2026): the first unit of the A2.1 course, an open
- * notebook like Lektion 1–5 (copied from app/alltag-study.tsx). Teil A – Sagen wir du oder Sie? opens on a wide spread,
- * one step at a time: words first, then the topics, the exercises in order, the test, Konuş and Bitti. The steps are
- * data (lib/kurs-a.ts) drawn by app/kurs-steps.tsx; scores stay in the browser (lib/kurs-progress.ts) and travel with
+ * notebook like Lektion 1–5 (copied from app/alltag-study.tsx): Teil A – Sagen wir du oder Sie?, B – Wie war der erste
+ * Tag?, C – Alle sind herzlich willkommen!, D – Erzähl doch eine Geschichte. A part opens on a wide spread, one step at a
+ * time: words first, then the topics, the exercises in order, the test (Teil D: „Alles klar?“ over the whole unit),
+ * Konuş and Bitti. The steps are data (lib/kurs-a.ts … kurs-d.ts) drawn by app/kurs-steps.tsx; scores stay in the browser (lib/kurs-progress.ts) and travel with
  * the account (lesson `a21l1`; the learner's own sentences stay on the device).
  */
 export default function KursStudy({guest=false}:{guest?:boolean}){
@@ -62,11 +63,11 @@ function readPlace():Place{
 function KursLesson({language,onLanguage,guest}:{language:StudyLanguage;onLanguage:(value:StudyLanguage)=>void;guest:boolean}){
  setUnitLanguage(language); // every step below shows its Turkish texts in this language (lib/unit-i18n.ts)
  const [place,setPlace]=useState<Place>(()=>typeof window==='undefined'?{part:'a',index:-1}:readPlace());
- const [scores,setScores]=useState<Record<PartId,L1AScoreMap>>({a:{}});
+ const [scores,setScores]=useState<Record<PartId,L1AScoreMap>>({a:{},b:{},c:{},d:{}});
  const speech=useLessonSpeech();const sound=useAnswerSound();
  // useAnswerSound gives a new object on every render: keep the latest speech and sound in a ref (see Lektion 1 and 2).
  const latest=useRef({speech,sound});latest.current={speech,sound};
- useEffect(()=>{setScores({a:readK21Scores('a')});},[]);
+ useEffect(()=>{setScores({a:readK21Scores('a'),b:readK21Scores('b'),c:readK21Scores('c'),d:readK21Scores('d')});},[]);
  useEffect(()=>{const pop=()=>{latest.current.speech.stop();latest.current.sound.stop();setPlace(readPlace());};window.addEventListener('popstate',pop);return()=>window.removeEventListener('popstate',pop);},[]);
  /** Opens a step of a part; a negative number opens the contents page. */
  const open=useCallback((part:PartId,next:number)=>{
@@ -143,7 +144,7 @@ function KursLesson({language,onLanguage,guest}:{language:StudyLanguage;onLangua
 }
 
 /* ---------- the notebook: contents page and a part's spread (like Lektion 1, 2, 3 and 15) ---------- */
-/** Left page: the unit, its picture and what it teaches. Right page: its parts (Teil A for now). */
+/** Left page: the unit, its picture and what it teaches. Right page: Teil A–D. */
 function Contents({language,scores,onOpen}:{language:StudyLanguage;scores:Record<PartId,L1AScoreMap>;onOpen:(part:PartId,index:number)=>void}){
  const unit=courseUnits.find(item=>item.id===KURS_UNIT);const unitName=unit?translate(unit.names,language):'Unser neuer Kurs';
  // On a computer the notebook fits the screen below the header (see Lektion 2): a shorter notebook stretches, a taller one is drawn smaller.
@@ -170,7 +171,7 @@ function Contents({language,scores,onOpen}:{language:StudyLanguage;scores:Record
      <span className="eyebrow" lang="de">A2.1 · Lektion 1 · Unser neuer Kurs</span>
      <h1 id="l1a-heading" tabIndex={-1} className="lb-title">{unitName}</h1>
      <p className="lb-sub" lang="de">Sagen wir du oder Sie?</p>
-     <p className="lb-lead"><Tx text="A2.1 kursunun ilk ünitesi: yeni kursta tanışmak, **du, ihr, Sie**, kursta hitapta anlaşmak, ortak noktaları bulmak ve etkinlikler hakkında soru sormak: ~Wie lange lernst du schon Deutsch?~"/></p>
+     <p className="lb-lead"><Tx text="A2.1 kursunun ilk ünitesi: yeni kursta tanışmak (**du, ihr, Sie**), duyguları ve ilk günü **Perfekt** ile anlatmak, bir mahalle evinin kuralları (**Macht bitte …! · Man darf nicht …**) ve resimli bir hikâye: ~Zuerst habe ich den Bus verpasst.~"/></p>
     </div>
     <figure className="lb-photo"><TopicArt id={KURS_UNIT} title={unitName}/></figure>
    </div>

@@ -356,6 +356,7 @@ export const partA:KursPart={
   {id:'ozet',title:T('Bitti'),kind:'end',end:{
    can:[T('Kendini tanıtmak: *Ich lerne seit drei Monaten Deutsch.*'),T('Doğru hitabı seçmek: *du, ihr, Sie*'),T('Kursta hitapta anlaşmak: *Sagen wir du oder Sie? – Das ist mir egal.*'),T('Karşılaştırmak: *Das ist bei mir anders. · Ich auch nicht.*'),T('Etkinlik sormak: *Wie oft? · Wann? · Mit wem?*')],
    summary:T('**Kısa özet:** _du → -st, ihr → -t, Sie → -en_ · _seit drei Monaten_ (şimdiki zaman!) · _Ich auch nicht._ · fiil hep 2. yerde: _Am Wochenende gehe ich spazieren._'),
+   next:{part:'b',title:'Wie war der erste Tag?'},
   }},
  ],
 };

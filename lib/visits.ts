@@ -36,6 +36,7 @@ export const PAGE_NAMES: Record<string, string> = {
   '/a1-1/orte-und-dinge': 'Lektion 3 · Orte und Dinge',
   '/a1-1/familie': 'Lektion 4 · Familie',
   '/a1-1/alltag-und-freizeit': 'Lektion 5 · Alltag und Freizeit',
+  '/a2-1/unser-neuer-kurs': 'A2.1 · Lektion 1 · Unser neuer Kurs',
   '/a1-2/ev-ve-yasam': 'Ev ve Yaşam',
   '/a1-2/ausbildung': 'Lektion 12 · Ausbildung',
   '/a1-2/ausbildung/hoeren': 'Lektion 12 · Hören',

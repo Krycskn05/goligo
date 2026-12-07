@@ -77,5 +77,16 @@ export const unitGoalsById:Record<string,string[]>={
   'Bilgi panosunu oku, anladığını kontrol et: **Also …? – Ja, genau!**',
   'Telaffuz: **Ach-Laut** ve **Ich-Laut**, uzun kelimelerde vurgu ilk parçada',
  ],
+ // A2.1 · Lektion 1 „Unser neuer Kurs“ (Teil A since 7 December 2026)
+ 'a21-01':[
+  'Kendini A2 düzeyinde tanıt: **Ich lerne seit drei Monaten Deutsch. Ich bin verheiratet.**',
+  'Doğru hitabı seç: **du · ihr · Sie** ve fiil ekleri: **Wie heißt du? – Wie heißen Sie?**',
+  'Yeni bir kursta hitapta anlaş: **Sagen wir du oder Sie? – Das ist mir egal.**',
+  'Ne zamandır? **Wie lange lernst du schon Deutsch? – Seit September.**',
+  'Karşılaştır: **Das ist bei mir gleich / ähnlich / anders. · Ich auch nicht.**',
+  'Grupta görev paylaş: **Wer schreibt? – Ich kann schreiben.**',
+  'Etkinlik sor: **Was? Wo? Wann? Wie oft? Wie lange? Mit wem?**',
+  'Gramer: fiil hep 2. yerde: **Am Wochenende gehe ich spazieren.** · **gern – kann gut – lieber**',
+ ],
 };
 export const unitGoalsFor=(unitId:string)=>unitGoalsById[unitId]??[];

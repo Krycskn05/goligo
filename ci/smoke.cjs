@@ -254,7 +254,7 @@ async function languageFlow(browser) {
     record(`Girissiz ${target} tadimlik olarak aciliyor`, at.pathname === target && banner === 1, `${page.url()} · not ${banner}`);
   }
   // Unitelerden yalnizca Lektion 1 acik (ogrenci istedi, 3 Kasim 2026); digerleri giris ister.
-  for (const target of ["/a1-1/berufe", "/a1-1/familie", "/a1-1/alltag-und-freizeit", "/a1-2/ev-ve-yasam", "/a1-2/ausbildung", "/a1-2/wege-in-der-stadt"]) {
+  for (const target of ["/a1-1/berufe", "/a1-1/familie", "/a1-1/alltag-und-freizeit", "/a2-1/unser-neuer-kurs", "/a1-2/ev-ve-yasam", "/a1-2/ausbildung", "/a1-2/wege-in-der-stadt"]) {
     await page.goto(BASE + target, { waitUntil: "networkidle", timeout: 90000 });
     const at = new URL(page.url());
     record(`Girissiz ${target} giris sayfasina yonleniyor`, at.pathname === "/giris" && at.searchParams.get("return_to") === target, page.url());
@@ -408,6 +408,14 @@ async function languageFlow(browser) {
   await page.goto(BASE + "/a1-1/alltag-und-freizeit?adim=gunluk", { waitUntil: "networkidle", timeout: 90000 });
   await page.waitForTimeout(800);
   record("Lektion 5A: gunluk isler kartlari (16 kart) ve dort sekme", (await page.locator("[data-l5-step='gunluk'] .l2-job").count()) === 16 && (await page.locator("#l1a-tabs .l12-step").count()) === 4, "");
+  // A2.1 · Lektion 1 „Unser neuer Kurs“ (7 Aralik 2026): A2.1 sekmesi, Lektion 5 gibi veriden cizilen bir defter, Teil A acik.
+  await page.goto(BASE + "/konular?level=A2.1", { waitUntil: "networkidle", timeout: 90000 });
+  record("Uniteler: A2.1 Lektion 1 karti aciliyor", (await page.locator("[data-unit='a21-01'] a.housing-open[href='/a2-1/unser-neuer-kurs']").count()) === 1, "");
+  await visit(page, "/a2-1/unser-neuer-kurs", "03m-a21-lektion-1.png", errors);
+  record("A2.1 Lektion 1: defter girisi (Teil A acik)", (await page.locator(".l5-book .lb-toc-row button.lb-toc-open").count()) === 1, "");
+  await page.goto(BASE + "/a2-1/unser-neuer-kurs?adim=karten", { waitUntil: "networkidle", timeout: 90000 });
+  await page.waitForTimeout(800);
+  record("A2.1 Lektion 1A: kelime kartlari (12 kart) ve dort sekme", (await page.locator("[data-l5-step='karten'] .l2-job").count()) === 12 && (await page.locator("#l1a-tabs .l12-step").count()) === 4, "");
   // A1 sinavi (9 Kasim 2026; Schreiben 11 Kasim 2026): 10 sinav, her birinde Hören, Lesen ve Schreiben kagidi; kagit Teil 1 ile aciliyor.
   await visit(page, "/a1-sinavi", "03l-a1-sinavi.png", errors);
   record("A1 sinavi: 10 sinav, 30 kagit (Hören + Lesen + Schreiben) acik",

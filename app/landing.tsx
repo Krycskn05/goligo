@@ -23,7 +23,7 @@ import {pageLanguage} from './page-language';
 // to the sign-up form below.
 function features(language:SiteLanguage):{part:Exclude<PicturePart,'welcome'>;title:string;de:string;href?:string}[]{
  return [
-  {part:'units',title:c(language,'catalogTitle'),de:'A1.1 · A1.2',href:'/konular'},
+  {part:'units',title:c(language,'catalogTitle'),de:'A1.1 · A1.2 · A2.1',href:'/konular'},
   {part:'vault',title:vaultText(language,'vaultTitle'),de:vaultText(language,'objectsCount',{n:objectVocabulary.length}),href:'/ev-esyalar'},
   {part:'verbs',title:verbText(language,'workshopTitle'),de:verbText(language,'verbsCount',{n:verbs.length}),href:'/fiiller'},
   {part:'games',title:verbText(language,'gamesTitle'),de:verbText(language,'gamesCount',{n:gameIds.length}),href:'/oyunlar'},

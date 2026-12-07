@@ -1,6 +1,6 @@
 import type {Translations} from './study-languages';
 
-export type CourseLevel='A1.1'|'A1.2';
+export type CourseLevel='A1.1'|'A1.2'|'A2.1';
 export type CourseUnit={id:string;level:CourseLevel;number:number;title:string;de:string;names:Translations;legacyTopics:string[]};
 
 // Catalogue only: textbook chapter order, headings and language variants.
@@ -400,5 +400,21 @@ export const courseUnits:CourseUnit[]=[
     "legacyTopics": [
       "a12-08"
     ]
+  },
+  {
+    "id": "a21-01",
+    "level": "A2.1",
+    "number": 1,
+    "title": "Yeni kursumuz",
+    "de": "Unser neuer Kurs",
+    "names": [
+      "Yeni kursumuz",
+      "Unser neuer Kurs",
+      "Our new course",
+      "دورتنا الجديدة",
+      "Наш новий курс",
+      "Notre nouveau cours"
+    ],
+    "legacyTopics": []
   }
 ];

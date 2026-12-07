@@ -39,7 +39,7 @@ export default function CategoryStudy({page='home',guest=false}:{page?:HomePage;
  const [loaded,setLoaded]=useState(false);
  const switchLanguage=useLanguageSwitch(setLanguage);
  // Old links to the catalogue ("/?level=A1.2") now open it at /konular.
- useEffect(()=>{if(page!=='home')return;const level=new URLSearchParams(window.location.search).get('level');if(level==='A1.1'||level==='A1.2')window.location.replace('/konular?level='+level);},[page]);
+ useEffect(()=>{if(page!=='home')return;const level=new URLSearchParams(window.location.search).get('level');if(level==='A1.1'||level==='A1.2'||level==='A2.1')window.location.replace('/konular?level='+level);},[page]);
  // The saved language is applied once its language pack has loaded (Turkish meanwhile shows the loading line).
  useEffect(()=>{try{setCourse(activeLearningLanguage(localStorage,window.location.search));}catch{}switchLanguage(browserLanguage(),()=>setLoaded(true));},[switchLanguage]);
  useEffect(()=>{if(!loaded)return;document.documentElement.lang=language;document.documentElement.dir=languageDirection(language);rememberSiteLanguage(language);try{saveLearningLanguage(localStorage,course);}catch{}},[language,course,loaded]);
@@ -50,7 +50,7 @@ export default function CategoryStudy({page='home',guest=false}:{page?:HomePage;
 export function Workshop({page='units',language,onLanguage,course='de',onCourse,guest=false}:{page?:HomePage;language:StudyLanguage;onLanguage:(value:StudyLanguage)=>void;course?:LearningLanguage;onCourse?:(value:LearningLanguage)=>void;guest?:boolean}){
  const home=page==='home'&&course==='de';
  const [level,setLevel]=useState<CourseLevel>('A1.1');
- useEffect(()=>{if(new URLSearchParams(window.location.search).get('level')==='A1.2')setLevel('A1.2');},[]);
+ useEffect(()=>{const wanted=new URLSearchParams(window.location.search).get('level');if(wanted==='A1.2'||wanted==='A2.1')setLevel(wanted);},[]);
  const [snapshot,setSnapshot]=useState<Snapshot|null>(null);
  // Progress is read from the signed-in learner's saved answers; it stays hidden if they cannot be loaded.
  // The home page only introduces the site, so it loads no progress.
@@ -77,11 +77,14 @@ export function Workshop({page='units',language,onLanguage,course='de',onCourse,
  const [familie,setFamilie]=useState<TopicProgress|null>(null);
  // Lektion 5 (Teil A–D since 8 November 2026) keeps its scores in the browser, too (lib/alltag-progress.ts).
  const [alltag,setAlltag]=useState<TopicProgress|null>(null);
+ // A2.1 · Lektion 1 (Teil A since 7 December 2026) keeps its scores in the browser, too (lib/kurs-progress.ts).
+ const [kurs,setKurs]=useState<TopicProgress|null>(null);
  const synced=useSyncVersion(); // lesson progress from another device (app/lesson-sync.tsx)
  const seen=synced*1000+back; // read the browser's lesson progress again after a sync or when the learner comes back
  useEffect(()=>{if(course!=='de'||home){setStadt(null);return;}let alive=true;import('@/lib/stadt-progress').then(({readLessonFifteenProgress})=>{if(alive)setStadt(readLessonFifteenProgress());}).catch(()=>{});return()=>{alive=false;};},[course,home,seen]);
  useEffect(()=>{if(course!=='de'||home){setOrte(null);return;}let alive=true;import('@/lib/orte-progress').then(({readLessonThreeProgress})=>{if(alive)setOrte(readLessonThreeProgress());}).catch(()=>{});return()=>{alive=false;};},[course,home,seen]);
  useEffect(()=>{if(course!=='de'||home){setFamilie(null);return;}let alive=true;import('@/lib/familie-progress').then(({readLessonFourProgress})=>{if(alive)setFamilie(readLessonFourProgress());}).catch(()=>{});return()=>{alive=false;};},[course,home,seen]);
+ useEffect(()=>{if(course!=='de'||home){setKurs(null);return;}let alive=true;import('@/lib/kurs-progress').then(({readKursLessonProgress})=>{if(alive)setKurs(readKursLessonProgress());}).catch(()=>{});return()=>{alive=false;};},[course,home,seen]);
  useEffect(()=>{if(course!=='de'||home){setAlltag(null);return;}let alive=true;import('@/lib/alltag-progress').then(({readLessonFiveProgress})=>{if(alive)setAlltag(readLessonFiveProgress());}).catch(()=>{});return()=>{alive=false;};},[course,home,seen]);
  useEffect(()=>{if(course!=='de'||home){setBerufe(null);return;}let alive=true;import('@/lib/berufe-progress').then(({readLessonTwoProgress})=>{if(alive)setBerufe(readLessonTwoProgress());}).catch(()=>{});return()=>{alive=false;};},[course,home,seen]);
  useEffect(()=>{if(course!=='de'||home){setWillkommen(null);return;}let alive=true;import('@/lib/willkommen-progress').then(({readLessonOneProgress})=>{if(alive)setWillkommen(readLessonOneProgress());}).catch(()=>{});return()=>{alive=false;};},[course,home,seen]);
@@ -101,12 +104,12 @@ export function Workshop({page='units',language,onLanguage,course='de',onCourse,
     <h1 id="work-heading" className="sr-only" tabIndex={-1}>{c(language,'catalogTitle')}</h1>
     {/* The catalogue as a spiral notebook: level tabs, ruled paper, unit photos taped onto the page. */}
     <section id="curriculum" className="nb" aria-labelledby="curriculum-heading">
-     <div className="nb-tabs" role="group" aria-label={c(language,'levelLabel')}>{(['A1.1','A1.2'] as const).map(value=><button type="button" key={value} className={level===value?'active':''} aria-pressed={level===value} onClick={()=>setLevel(value)}><strong>{value}</strong><span>{c(language,'categories')}</span></button>)}</div>
+     <div className="nb-tabs" role="group" aria-label={c(language,'levelLabel')}>{(course==='de'?['A1.1','A1.2','A2.1'] as const:['A1.1','A1.2'] as const).map(value=><button type="button" key={value} className={level===value?'active':''} aria-pressed={level===value} onClick={()=>setLevel(value)}><strong>{value}</strong><span>{c(language,'categories')}</span></button>)}</div>
      <div className="nb-book">
       <div className="nb-spiral" aria-hidden="true">{Array.from({length:30},(_,i)=><span key={i}/>)}</div>
       <div className="nb-page">
        <h2 id="curriculum-heading" className="nb-title">{level} · {c(language,'categories')}</h2>
-       <ul className="nb-grid">{units.map((unit,i)=>{const title=translate(unit.names,language);const lesson=course==='de'?unit.id==='book-01'?'/a1-1/willkommen':unit.id==='book-02'?'/a1-1/berufe':unit.id==='book-03'?'/a1-1/orte-und-dinge':unit.id==='book-04'?'/a1-1/familie':unit.id==='book-05'?'/a1-1/alltag-und-freizeit':unit.id==='book-11'?'/a1-2/ev-ve-yasam':unit.id==='book-12'?'/a1-2/ausbildung':unit.id==='book-15'?'/a1-2/wege-in-der-stadt':null:null;const progress=course!=='de'?null:unit.id==='book-01'?willkommen:unit.id==='book-02'?berufe:unit.id==='book-03'?orte:unit.id==='book-04'?familie:unit.id==='book-05'?alltag:unit.id==='book-11'&&snapshot?housingProgress('all',snapshot.reviews):unit.id==='book-12'?ausbildung:unit.id==='book-15'?stadt:null;
+       <ul className="nb-grid">{units.map((unit,i)=>{const title=translate(unit.names,language);const lesson=course==='de'?unit.id==='book-01'?'/a1-1/willkommen':unit.id==='book-02'?'/a1-1/berufe':unit.id==='book-03'?'/a1-1/orte-und-dinge':unit.id==='book-04'?'/a1-1/familie':unit.id==='book-05'?'/a1-1/alltag-und-freizeit':unit.id==='a21-01'?'/a2-1/unser-neuer-kurs':unit.id==='book-11'?'/a1-2/ev-ve-yasam':unit.id==='book-12'?'/a1-2/ausbildung':unit.id==='book-15'?'/a1-2/wege-in-der-stadt':null:null;const progress=course!=='de'?null:unit.id==='book-01'?willkommen:unit.id==='book-02'?berufe:unit.id==='book-03'?orte:unit.id==='book-04'?familie:unit.id==='book-05'?alltag:unit.id==='a21-01'?kurs:unit.id==='book-11'&&snapshot?housingProgress('all',snapshot.reviews):unit.id==='book-12'?ausbildung:unit.id==='book-15'?stadt:null;
         return <li className={'nb-card tape-'+(i%4)+(lesson?' has-lesson':'')} key={unit.id} data-unit={unit.id}>
          <span className="nb-tape" aria-hidden="true"/>
          <div className="nb-photo"><TopicArt id={unit.id.replace(/^en-/,'')} title={title}/></div>

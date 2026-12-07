@@ -1,0 +1,34 @@
+Goliqo · A2.1 Lektion 1 „Unser neuer Kurs“ · Teil A — eksik resimler (7 Aralık 2026)
+
+Her resim için ChatGPT'ye önce şunu yaz, sonra satırdaki açıklamayı ekle (karakterlerin site portrelerini de yükle):
+„Sitedeki Goliqo karakter portreleriyle aynı 3D çizgi film stilinde, şeffaf arka planlı PNG, yatay 4:3, resimde yazı yok (açıklamada geçen kelime hariç):“
+Paul hiçbir resimde yok.
+
+Hazır olanlar (public/toon/a21-lektion1): kurskette, essen, kette-rami, amt, cafe, laden
+
+KAPAK (16:9, 960 × 540; gelince gecici-kapak-a yerine geçer)
+kapak-a          Yeni A2 kursunun ilk günü: sınıfta tahtada „Herzlich willkommen im A2-Kurs!“ yazıyor; Yasemin, Mei, Nikos, Aisha, Omar ve Rami selamlaşıyor
+
+KELİME KARTLARI
+geste            Jest: Nikos gülümseyerek iki başparmağını kaldırıyor
+kursspaziergang  Kurs yürüyüşü: Mei ve Rami sınıfta ayakta, ellerinde kâğıtla birbirine soru soruyor; arkada başka çiftler de dolaşıyor
+erstsprache      Ana dil: Aisha konuşuyor, yanındaki konuşma balonunda „Jambo!“ yazıyor
+lieblingswort    En sevdiğim kelime: Yasemin kalp şeklinde bir kart tutuyor, kartta „gemütlich“ yazıyor
+familie          Aile: Rami iki küçük oğluyla parkta el ele yürüyor
+wochenende       Hafta sonu: Yasemin ve Aisha parkta yürüyüş yapıyor; köşede takvimde Samstag ve Sonntag işaretli
+schuhgroesse     Ayakkabı numarası: Nikos ayakkabı mağazasında ayağını ölçü cetveline koymuş, cetvelde „44“ yazıyor
+plakat           Poster: Mei ve Yasemin sınıf duvarına büyük kâğıt bir poster asıyor; köşelerde isimler, ortada yazılar
+aufgabe          Görevler: Aisha gruba renkli kartlar dağıtıyor; kartlarda kalem, mikrofon ve saat simgeleri
+gemeinsamkeit    Ortak nokta: Rami ve Omar aynı futbol formasını giymiş, birbirine gülerek bakıyor
+
+ALIŞTIRMA 1 · KURS ZİNCİRİ (jestler)
+kette-yasemin    Yasemin kitap okur gibi iki elini açmış
+kette-nikos      Nikos kollarını kaldırmış, dans ediyor
+kette-mei        Mei kollarıyla yüzme hareketi yapıyor
+kette-omar       Omar tencerede kaşıkla karıştırma hareketi yapıyor
+kette-aisha      Aisha elleriyle bisiklet gidonu tutuyormuş gibi yapıyor
+
+ALIŞTIRMA 2 · DU, IHR ODER SIE?
+gruppe           Sınıfta: kursiyerler masalarında oturmuş, öne doğru gülümseyerek el sallıyor (öğretmen resimde yok)
+nachbarin        Apartman merdiveninde: Yasemin komşusu Nora ile karşılaşıyor, ikisi de selamlaşıyor
+taxi             Takside: Aisha direksiyonda, arka koltukta annesiyle küçük bir kız çocuğu; Aisha çocuğa dönüp gülümsüyor

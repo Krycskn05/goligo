@@ -11,7 +11,7 @@
  * beats a known change, and two score lists of unknown age are joined (exercises done on one device and others done on
  * the other device both stay).
  */
-export const SYNC_LESSONS=['l1','l2','l3','l4','l5','l12','l15','site'] as const;
+export const SYNC_LESSONS=['l1','l2','l3','l4','l5','l12','l15','a21l1','site'] as const;
 export type SyncLesson=typeof SYNC_LESSONS[number];
 export type SyncItem={v:string|null;t:number};
 export type SyncItems=Record<string,SyncItem>;
@@ -28,7 +28,7 @@ export const SYNC_REQUEST_MAX=480000;
 const DEVICE_ONLY=new Set(['lernkoko-l12-speed']);
 /** The learner's own data — their sentences and their form in Lektion 2–5 (`lernkoko-l2a-own`, `lernkoko-l2d-form`,
  * `lernkoko-l4d-own` …) — stays on this device only (the learner asked, 2 November 2026); it is never sent to the account. */
-const OWN_DATA=/^lernkoko-l[2345][a-d]-(own|form)$/;
+const OWN_DATA=/^lernkoko-(l[2345]|a21l1)[a-d]-(own|form)$/;
 
 /** Progress of the site that is no lesson (`site`, 2 November 2026): "Kaldığın yerden devam et" (lib/last-place.ts),
  * the best scores of the games (Oyunlar) and the results and half-done papers of A1 sınavı (lib/a1-exam-progress.ts). */
@@ -38,6 +38,8 @@ const SITE_KEY=/^lernkoko-(last-place$|verb-game:|a1-exam-(scores$|run:))/;
 export function syncLessonOf(key:string):SyncLesson|null{
  if(DEVICE_ONLY.has(key)||OWN_DATA.test(key))return null;
  if(SITE_KEY.test(key))return 'site';
+ // A2.1 · Lektion 1 „Unser neuer Kurs“ (7 December 2026): `lernkoko-a21l1a-scores`, `lernkoko-a21l1-part` …
+ if(/^lernkoko-a21l1[a-d]?[-:]/.test(key))return 'a21l1';
  const match=/^lernkoko-l(1[a-d]?|12|15[a-d]?|2[a-d]?|3[a-d]?|4[a-d]?|5[a-d]?)[-:]/.exec(key);
  if(!match)return null;
  return match[1].startsWith('12')?'l12':match[1].startsWith('15')?'l15':match[1].startsWith('2')?'l2':match[1].startsWith('3')?'l3':match[1].startsWith('4')?'l4':match[1].startsWith('5')?'l5':'l1';

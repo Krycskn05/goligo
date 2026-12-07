@@ -82,7 +82,8 @@ test('feedback is specific to the question rather than an unrelated topic rule',
 test('A1.1 and A1.2 contain only their twenty catalogue headings',()=>{
  // Only the explicitly requested A1.2 unit 11 (Ev ve Yaşam, housing-11-*) has exercises.
  const {courseUnits,levelTopics,levelWords,levelQuestions}=require(path.join(compiled,'level-course.js'));
- assert.equal(courseUnits.length,20);assert.equal(levelWords.length,0);assert.equal(levelQuestions.length,0);
+ // A2.1 (7 December 2026) is a level of its own after them (tests/kurs.test.cjs).
+ assert.equal(courseUnits.filter(unit=>unit.level!=='A2.1').length,20);assert.equal(levelWords.length,0);assert.equal(levelQuestions.length,0);
  for(const topic of levelTopics){assert.equal(topic.blocks.length,0);assert.equal(topic.lead,'');for(const mode of ['test','write','mixed']){const picked=study.selectQuestions(mode,topic.id,20,[]);if(topic.id==='book-11'){assert(picked.length>0);assert(picked.every(q=>q.id.startsWith('housing-11-')));}else assert.equal(picked.length,0,topic.id+' '+mode);}}
  for(const mode of ['test','write','mixed']){assert.equal(study.selectQuestions(mode,'a11-all',20,[]).length,0);assert(study.selectQuestions(mode,'a12-all',20,[]).every(q=>q.id.startsWith('housing-11-')));}
 });

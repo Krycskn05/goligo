@@ -445,6 +445,17 @@
         "width": 768,
         "height": 768
       }
+    },
+    "a21-01": {
+      "src": "/toon/a21-lektion1/gecici-kapak-a.webp",
+      "width": 960,
+      "height": 540,
+      "crop": {
+        "x": 210,
+        "y": 0,
+        "width": 540,
+        "height": 540
+      }
     }
   }
 }

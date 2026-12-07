@@ -1,0 +1,281 @@
+/**
+ * A2.1 · Lektion 1 „Unser neuer Kurs“, Teil D – Erzähl doch eine Geschichte. A picture story in the Perfekt (Yasemin's first
+ * day at work in a vets' clinic: rain, the bus gone, too late, the boss's name forgotten … and a happy end), sein or
+ * haben, telling in order (zuerst, dann, danach, später, am Ende), -lich or -ig, the stress of the Partizip II, a review
+ * of the whole unit and „Alles klar?“ over Lektion 1. Our own story and texts after the topics of the learner's A2.1
+ * Kursbuch and Arbeitsbuch (7 December 2026); the people are the site's.
+ */
+import {T,check,row,listWord,choiceLine,gap,type KursPart,type Word} from './kurs-types';
+import {kursCovers,kursPic} from './kurs-pictures';
+
+/** The eight scenes of the story (cards with the learner's pictures). */
+export const wordsD:Word[]=[
+ {de:'es regnet',tr:T('yağmur yağıyor'),emoji:'🌧️',pic:kursPic.dRegen},
+ {de:'den Bus verpassen',tr:T('otobüsü kaçırmak'),emoji:'🚌',pic:kursPic.dBus},
+ {de:'einen Kaffee trinken',tr:T('bir kahve içmek'),emoji:'☕',pic:kursPic.dKaffee},
+ {de:'zu spät ankommen',tr:T('geç kalmak, geç varmak'),emoji:'⏰',pic:kursPic.dSpaet},
+ {de:'den Namen vergessen',tr:T('adı unutmak'),emoji:'🤯',pic:kursPic.dName},
+ {de:'in einem Büro fragen',tr:T('bir ofiste sormak'),emoji:'🚪',pic:kursPic.dFragen},
+ {de:'antworten und erklären',tr:T('cevap verip açıklamak'),emoji:'💬',pic:kursPic.dErklaeren},
+ {de:'am Ende glücklich sein',tr:T('sonunda mutlu olmak'),emoji:'🐶',pic:kursPic.dGluecklich},
+];
+/** The story, told by a narrator (Konu 1). */
+const geschichte=[
+ row('Zuerst ist Yasemin schnell aus dem Haus gegangen. Leider hat sie den Schlüssel vergessen.','Önce Yasemin hızla evden çıktı. Maalesef anahtarı unuttu.'),
+ row('Es hat stark geregnet und sie ist zur Haltestelle gelaufen.','Çok yağmur yağdı ve durağa koştu.'),
+ row('Aber der Bus ist weggefahren. Sie hat den Bus verpasst!','Ama otobüs kalkıp gitti. Otobüsü kaçırdı!'),
+ row('Dann hat sie an der Haltestelle einen Kaffee getrunken und gewartet.','Sonra durakta bir kahve içti ve bekledi.'),
+ row('Später ist sie zu spät in der Klinik angekommen.','Daha sonra kliniğe geç vardı.'),
+ row('Sie hat den Namen von der Chefin vergessen! So ein Stress!','Şefin adını unuttu! Ne stres ama!'),
+ row('Sie hat in einem Büro gefragt. Eine Kollegin hat geantwortet und alles erklärt.','Bir ofiste sordu. Bir iş arkadaşı cevap verdi ve her şeyi açıkladı.'),
+ row('Die Chefin war eigentlich sehr nett. Am Ende war Yasemin glücklich.','Şef aslında çok nazikti. Sonunda Yasemin mutluydu.'),
+];
+/** The scenes in one Perfekt sentence each (Alıştırma 1 and the cards' step). */
+const szenen:readonly (readonly [pic:string,emoji:string,sentence:string])[]=[
+ [kursPic.dRegen,'🌧️','Es hat stark geregnet.'],
+ [kursPic.dBus,'🚌','Yasemin hat den Bus verpasst.'],
+ [kursPic.dKaffee,'☕','Sie hat an der Haltestelle einen Kaffee getrunken.'],
+ [kursPic.dSpaet,'⏰','Sie ist zu spät in der Klinik angekommen.'],
+ [kursPic.dName,'🤯','Sie hat den Namen von der Chefin vergessen.'],
+ [kursPic.dFragen,'🚪','Sie hat in einem Büro gefragt.'],
+ [kursPic.dErklaeren,'💬','Die Kollegin hat alles erklärt.'],
+ [kursPic.dGluecklich,'🐶','Am Ende war Yasemin glücklich.'],
+];
+/** Two other sentences for every scene (the wrong options of Alıştırma 1). */
+const other=(i:number)=>[szenen[(i+3)%8][2],szenen[(i+5)%8][2]];
+const OWN_KEY='lernkoko-a21l1d-own';
+const ownFirst=/^zuerst (bin|habe|war|hat|ist)( [a-z0-9]+)+$/;
+const ownThen=/^(dann|danach|spaeter) (bin|habe|war|hat|ist)( [a-z0-9]+)+$/;
+const ownEnd=/^am ende (bin|habe|war|hat|ist)( [a-z0-9]+)+$/;
+const ownLuck=/^(zum glueck|leider) (bin|habe|war|hat|ist)( [a-z0-9]+)+$/;
+
+export const partD:KursPart={
+ id:'d',badge:'D',title:'Erzähl doch eine Geschichte.',
+ lead:T('Resimli bir hikâye: Yasemin’in ilk iş günü · **sein** mi **haben** mı? · **zuerst, dann, am Ende** · **-lich** mi **-ig** mi? · Lektion 1 tekrarı ve **Alles klar?**'),
+ cover:kursCovers.d,coverAlt:T('Yasemin yağmurda bir veteriner kliniğine koşuyor, elinde kahve bardağı; kapıda güler yüzlü bir iş arkadaşı bekliyor'),
+ short:{'was-passiert':T('Ne oldu?'),'sein-haben':'sein / haben','reihenfolge':T('Sıra kelimeleri'),'perfekt-schreiben':T('Perfekt yaz'),'erzaehlt':T('Yasemin anlatıyor'),'lich-ig':'-lich / -ig','akzent':T('Vurgu'),'und-du':T('Şimdi sen')},
+ steps:[
+  {id:'kapak',title:T('Kapak'),kind:'cover',cover:{
+   intro:T('Yasemin, Berlin’de bir veteriner kliniğinde ilk iş gününe gidiyor. Yağmur, kaçan otobüs, unutulan bir isim … Her şey ters gidiyor, ama sonu güzel! Bu hikâyeyi Perfekt ile anlatmayı, *sein* ile *haben*’ı ayırmayı ve sırayla anlatmayı öğreneceksin. En sonda bütün Lektion 1 için bir test var: *Alles klar?*'),
+   learn:[T('Resimli bir hikâyeyi anlatmak: *So ein Stress am ersten Arbeitstag!*'),T('Perfekt: *sein* mi *haben* mı? *Ich bin gefahren. · Ich habe getrunken.*'),T('Sırayla anlatmak: *zuerst · dann · danach · später · am Ende*'),T('Doğru yazım: *-lich* mi *-ig* mi? *glücklich · neugierig*'),T('Lektion 1’in tamamı için test: *Alles klar?*')],
+   cast:['yasemin','mei','nikos','rami','aisha','omar'],
+  }},
+  {id:'karten',title:T('Kelimeler: hikâyenin sahneleri'),kind:'teach',kicker:'Wortschatz · So ein Stress!',heading:T('Yasemin’in ilk iş günü: 8 sahne'),
+   lead:T('Karta dokun: ifade okunur. Sahneleri sırayla ezberle; hikâyeyi bunlarla anlatacaksın.'),
+   blocks:[
+    {t:'cards',words:wordsD},
+    {t:'h',text:T('Sahneler Perfekt’te')},
+    {t:'p',text:T('Aynı sekiz sahne, geçmiş zamanda. Satıra dokun, dinle ve tekrar et.')},
+    {t:'rows',all:true,rows:[
+     row('Es hat stark geregnet.','Çok yağmur yağdı.'),row('Yasemin hat den Bus verpasst.','Yasemin otobüsü kaçırdı.'),
+     row('Sie hat an der Haltestelle einen Kaffee getrunken.','Durakta bir kahve içti.'),row('Sie ist zu spät in der Klinik angekommen.','Kliniğe geç vardı.'),
+     row('Sie hat den Namen von der Chefin vergessen.','Şefin adını unuttu.'),row('Sie hat in einem Büro gefragt.','Bir ofiste sordu.'),
+     row('Die Kollegin hat alles erklärt.','İş arkadaşı her şeyi açıkladı.'),row('Am Ende war Yasemin glücklich.','Sonunda Yasemin mutluydu.'),
+    ]},
+   ]},
+  {id:'woerter',title:T('Kelimeler: diğerleri'),kind:'teach',kicker:'Wortschatz · Wörter',heading:T('Hikâye anlatma kelimeleri'),
+   lead:T('Satıra dokun: önce kelime, sonra örnek cümle okunur. *zuerst, dann, danach, später, am Ende* hikâyenin iskeleti.'),
+   blocks:[{t:'list',words:[
+    listWord('der Arbeitstag','iş günü','Das war mein erster Arbeitstag.','Bu benim ilk iş günümdü.'),
+    listWord('die Klinik','klinik','Ich arbeite in einer Klinik.','Bir klinikte çalışıyorum.'),
+    listWord('die Haltestelle','durak','Ich warte an der Haltestelle.','Durakta bekliyorum.'),
+    listWord('der Chef / die Chefin','şef, patron (erkek / kadın)','Die Chefin war eigentlich nett.','Şef aslında iyi biriydi.'),
+    listWord('der Kollege / die Kollegin','iş arkadaşı (erkek / kadın)','Eine Kollegin hat mir geholfen.','Bir iş arkadaşı bana yardım etti.'),
+    listWord('eigentlich','aslında','Eigentlich war alles gut.','Aslında her şey iyiydi.'),
+    listWord('nett','iyi, sevimli, nazik','Alle waren sehr nett.','Herkes çok nazikti.'),
+    listWord('So ein Stress!','Ne stres ama!','So ein Stress am ersten Tag!','İlk günde ne stres ama!'),
+    listWord('zuerst','önce, ilk olarak','Zuerst hat sie den Bus verpasst.','Önce otobüsü kaçırdı.'),
+    listWord('dann / danach','sonra / ondan sonra','Dann hat sie Kaffee getrunken.','Sonra kahve içti.'),
+    listWord('später','daha sonra','Später ist sie angekommen.','Daha sonra vardı.'),
+    listWord('am Ende','sonunda','Am Ende war alles gut.','Sonunda her şey iyiydi.'),
+    listWord('zum Glück / leider','neyse ki / maalesef','Leider hat es geregnet.','Maalesef yağmur yağdı.'),
+    listWord('schnell','hızlı, çabucak','Sie ist schnell aus dem Haus gegangen.','Hızla evden çıktı.'),
+    listWord('der Schlüssel','anahtar','Ich habe den Schlüssel vergessen.','Anahtarı unuttum.'),
+    listWord('laufen – ist gelaufen','koşmak, yürümek – koştu','Sie ist zur Haltestelle gelaufen.','Durağa koştu.'),
+    listWord('beginnen – hat begonnen','başlamak – başladı','Die Arbeit hat um neun begonnen.','İş dokuzda başladı.'),
+    listWord('wegfahren – ist weggefahren','(araçla) gitmek, kalkmak – gitti','Der Bus ist weggefahren.','Otobüs kalkıp gitti.'),
+   ]}]},
+  {id:'kontrol',title:T('Kelime kontrolü'),kind:'teach',kicker:'Wortschatz · Kontrolle',heading:T('Kelimeleri hatırlıyor musun?'),
+   lead:T('Hızlı bir kontrol, puanı yok. Yanlış olursa doğrusu yeşil görünür.'),
+   blocks:[{t:'checks',title:T('6 kısa soru'),items:[
+    check(T('otobüsü kaçırmak'),['den Bus verpassen','den Bus nehmen','den Bus vergessen']),
+    check(T('durak'),['die Haltestelle','die Klinik','die Kollegin']),
+    check('eigentlich',[T('aslında'),T('sonunda'),T('maalesef')],''),
+    check(T('sonunda'),['am Ende','zuerst','später']),
+    check('So ein Stress!',[T('Ne stres ama!'),T('Hiç stres yok!'),T('Stres yapma!')],''),
+    check(T('anahtar'),['der Schlüssel','der Chef','der Arbeitstag']),
+   ]}]},
+  {id:'geschichte-konu',title:T('Yasemin’in hikâyesi'),kind:'teach',kicker:T('Konu 1 · So ein Stress am ersten Arbeitstag!'),heading:T('Yasemin’in ilk iş günü'),
+   lead:T('Yasemin, Berlin’de bir veteriner kliniğinde ilk iş gününe gidiyor. Her şey ters gidiyor … ama sonu güzel. Dinle ve takip et.'),
+   blocks:[
+    {t:'rows',all:true,rows:geschichte},
+    {t:'note',text:T('Hikâyede iki şey dikkatini çeksin: 1) Her şey *Perfekt*’te (*ist gegangen, hat vergessen*). 2) Cümleler *zuerst, dann, später, am Ende* ile birbirine bağlanıyor.')},
+    {t:'checks',items:[
+     check(T('Yasemin neleri unuttu?'),['den Schlüssel und den Namen','den Kaffee','den Bus'],'Leider hat sie den Schlüssel vergessen.'),
+     check(T('Şef nasıldı?'),['eigentlich sehr nett','genervt','nicht da'],'Die Chefin war eigentlich sehr nett.'),
+    ]},
+   ]},
+  {id:'sein-haben-konu',title:'sein oder haben?',kind:'teach',kicker:T('Konu 2 · Perfekt: sein oder haben?'),heading:T('*sein* mi, *haben* mı?'),
+   blocks:[
+    {t:'p',text:T('Perfekt’te çoğu fiil *haben* alır. Şu iki grup ise *sein* alır:')},
+    {t:'h',text:T('1) Bir yerden bir yere hareket')},
+    {t:'table',head:[T('fiil'),'Perfekt'],rows:[['gehen','ist gegangen'],['kommen','ist gekommen'],['fahren','ist gefahren'],['laufen','ist gelaufen'],['ankommen','ist angekommen'],['wegfahren','ist weggefahren']],
+     say:['gehen, ist gegangen','kommen, ist gekommen','fahren, ist gefahren','laufen, ist gelaufen','ankommen, ist angekommen','wegfahren, ist weggefahren']},
+    {t:'h',text:T('2) Durum değişimi ve birkaç özel fiil')},
+    {t:'table',head:[T('fiil'),'Perfekt'],rows:[['aufstehen','ist aufgestanden'],['einschlafen','ist eingeschlafen'],['passieren','ist passiert'],['bleiben','ist geblieben'],['sein','ist gewesen']],
+     say:['aufstehen, ist aufgestanden','einschlafen, ist eingeschlafen','passieren, ist passiert','bleiben, ist geblieben','sein, ist gewesen']},
+    {t:'h',text:T('Geri kalan her şey: *haben*')},
+    {t:'table',head:[T('fiil'),'Perfekt'],rows:[['trinken','hat getrunken'],['fragen','hat gefragt'],['vergessen','hat vergessen'],['erklären','hat erklärt'],['beginnen','hat begonnen'],['regnen','hat geregnet']],
+     say:['trinken, hat getrunken','fragen, hat gefragt','vergessen, hat vergessen','erklären, hat erklärt','beginnen, hat begonnen','regnen, hat geregnet']},
+    {t:'note',text:T('Ezber ipucu: Cümlede „nereye?“ diye sorabiliyorsan (*zur Haltestelle, in die Klinik*) büyük ihtimalle *sein*. Emin değilsen sözlüğe ya da kitabın sonundaki fiil listesine bak: orada *ist* ya da *hat* yazar.')},
+    {t:'checks',items:[
+     check('Sie ___ zur Haltestelle gelaufen.',['ist','hat'],'Sie ist zur Haltestelle gelaufen.'),
+     check('Sie ___ einen Kaffee getrunken.',['hat','ist'],'Sie hat einen Kaffee getrunken.'),
+     check('Die Arbeit ___ um neun begonnen.',['hat','ist'],'Die Arbeit hat um neun begonnen.'),
+    ]},
+   ]},
+  {id:'erzaehlen-konu',title:T('Sırayla anlatmak'),kind:'teach',kicker:T('Konu 3 · Das Erzählen vorbereiten'),heading:T('Hikâye anlatmaya hazırlık'),
+   blocks:[
+    {t:'p',text:T('İyi bir hikâyenin başı, ortası ve sonu vardır. Anlatmadan önce şunu yap: 1) Ne oldu? Fiilleri topla. 2) Perfekt biçimlerini yaz: *sein* mi *haben* mı? 3) Sıra kelimeleriyle bağla.')},
+    {t:'table',head:[T('sıra kelimesi'),T('anlamı')],rows:[['zuerst',T('önce')],['dann',T('sonra')],['danach',T('ondan sonra')],['später',T('daha sonra')],['am Ende',T('sonunda')],['zum Glück / leider',T('neyse ki / maalesef')]],
+     say:['zuerst','dann','danach','später','am Ende','zum Glück, leider']},
+    {t:'warn',text:T('Fiil yine 2. yerde! Sıra kelimesi 1. yere gelir, hemen arkasından *haben/sein*, sonra özne: ~Dann hat sie Kaffee getrunken.~ Doğru. ~Dann sie hat Kaffee getrunken.~ Yanlış.')},
+    {t:'rows',rows:[row('Zuerst hat sie den Bus verpasst.','Önce otobüsü kaçırdı.'),row('Danach ist sie zu spät angekommen.','Ondan sonra geç vardı.'),row('Zum Glück war die Kollegin nett.','Neyse ki iş arkadaşı nazikti.')]},
+    {t:'checks',items:[check(T('Doğru olan hangisi?'),['Dann ist sie gelaufen.','Dann sie ist gelaufen.','Dann gelaufen ist sie.'])]},
+   ]},
+  {id:'lich-ig-konu',title:'-lich / -ig',kind:'teach',kicker:T('Konu 4 · Richtig schreiben: -lich oder -ig?'),heading:T('*-lich* mi, *-ig* mi?'),
+   blocks:[
+    {t:'p',text:T('Birçok sıfat *-lich* ya da *-ig* ile biter. Sorun şu: *-ig* kelime sonunda *-ich* gibi okunur. *neugierig*’in sonu, *glücklich*’in sonu gibi duyulur. Bu yüzden duyarak doğru yazmak zor; kelimeleri grup halinde ezberle.')},
+    {t:'table',head:['-lich','-ig'],rows:[['glücklich','neugierig'],['ängstlich','richtig'],['freundlich','ruhig'],['ähnlich','langweilig'],['höflich','lustig'],['pünktlich','wichtig']],
+     say:['glücklich, neugierig','ängstlich, richtig','freundlich, ruhig','ähnlich, langweilig','höflich, lustig','pünktlich, wichtig']},
+    {t:'note',text:T('İpucu: kelimeyi ekli söyle: ~ein neugieriges Kind~ → *g* duyulur, demek ki *-ig*. ~ein glückliches Kind~ → *-lich*.')},
+    {t:'checks',items:[
+     check(T('„sıkıcı“: doğru yazım hangisi?'),['langweilig','langweilich'],'langweilig'),
+     check(T('„güler yüzlü“: doğru yazım hangisi?'),['freundlich','freundig'],'freundlich'),
+    ]},
+   ]},
+  {id:'kaliplar',title:T('Kalıplar'),kind:'teach',kicker:T('Konu 5 · Redemittel'),heading:T('Bu bölümün kalıpları'),
+   lead:T('Bunları ezbere bil: dinle → söyle → kaydet → bakmadan söyle.'),
+   blocks:[
+    {t:'rows',all:true,rows:[
+     row('So ein Stress am ersten Arbeitstag!','İlk iş gününde ne stres ama!'),row('Zuerst habe ich den Bus verpasst.','Önce otobüsü kaçırdım.'),
+     row('Dann bin ich zu spät angekommen.','Sonra geç vardım.'),row('Danach habe ich in einem Büro gefragt.','Ondan sonra bir ofiste sordum.'),
+     row('Zum Glück war die Kollegin sehr nett.','Neyse ki iş arkadaşı çok nazikti.'),row('Am Ende war ich glücklich.','Sonunda mutluydum.'),
+     row('Ich bin gefahren. – Ich habe getrunken.','Gittim. – İçtim.'),row('Erzähl doch mal!','Anlatsana!'),
+    ]},
+   ]},
+  {id:'wiederholung',title:T('Lektion 1 tekrarı'),kind:'teach',kicker:T('Konu 6 · Lektion 1: Wiederholung'),heading:T('Bütün ünite tek sayfada'),
+   lead:T('*Alles klar?* testinden önce Lektion 1’in en önemli cümlelerini tekrar et. Satıra dokun ve dinle.'),
+   blocks:[
+    {t:'h',text:'Teil A · Sagen wir du oder Sie?'},
+    {t:'rows',rows:[row('Wie heißt du? – Wie heißen Sie?','Adın ne? – Adınız ne?'),row('Ich lerne seit drei Monaten Deutsch.','Üç aydır Almanca öğreniyorum.'),row('Das ist mir egal. – Ich auch nicht.','Benim için fark etmez. – Ben de değil.')]},
+    {t:'h',text:'Teil B · Wie war der erste Tag?'},
+    {t:'rows',rows:[row('Ich war neugierig und ein bisschen nervös.','Meraklıydım ve biraz gergindim.'),row('Die Lehrerin hat uns begrüßt und alles erklärt.','Öğretmen bizi karşıladı ve her şeyi açıkladı.'),row('Das habe ich nicht gewusst.','Bunu bilmiyordum.')]},
+    {t:'h',text:'Teil C · Alle sind herzlich willkommen!'},
+    {t:'rows',rows:[row('Viele kommen aus Berlin, einige aus anderen Ländern.','Birçoğu Berlin’den, bazıları başka ülkelerden geliyor.'),row('Macht bitte das Licht aus!','Lütfen ışığı kapatın!'),row('Man darf hier nicht rauchen.','Burada sigara içilmez.')]},
+    {t:'h',text:'Teil D · Erzähl doch eine Geschichte.'},
+    {t:'rows',rows:[row('Zuerst bin ich zur Haltestelle gelaufen.','Önce durağa koştum.'),row('Dann habe ich einen Kaffee getrunken.','Sonra bir kahve içtim.'),row('Am Ende war ich glücklich.','Sonunda mutluydum.')]},
+    {t:'p',text:T('Şimdi alıştırmalar. Sırayla yapılır; bir alıştırma bitmeden sonraki açılmaz.')},
+   ]},
+  {id:'was-passiert',title:T('Alıştırma 1'),kind:'exercise',kicker:'Alıştırma 1 · Was ist passiert?',heading:T('Resme bak: ne oldu?'),lead:T('Sahneye uyan Perfekt cümlesini seç. Doğrusu okunur.'),
+   exercise:{type:'quiz',items:szenen.map(([pic,emoji,sentence],i)=>({pic,emoji,prompt:'Was ist passiert?',options:[sentence,...other(i)]}))}},
+  {id:'sein-haben',title:T('Alıştırma 2'),kind:'exercise',kicker:'Alıştırma 2 · sein oder haben?',heading:T('*ist* mi, *hat* mı?'),lead:T('Hareket ve durum değişimi → *ist*; geri kalan → *hat*. Boşluğa dokun ve doğrusunu seç.'),
+   exercise:{type:'choice',lines:[
+    choiceLine('s1',['Yasemin ',gap(['ist','hat'],'ist'),' schnell aus dem Haus gegangen.']),
+    choiceLine('s2',['Leider ',gap(['hat','ist'],'hat'),' sie den Schlüssel vergessen.']),
+    choiceLine('s3',['Es ',gap(['hat','ist'],'hat'),' stark geregnet.']),
+    choiceLine('s4',['Sie ',gap(['ist','hat'],'ist'),' zur Haltestelle gelaufen.']),
+    choiceLine('s5',['Der Bus ',gap(['ist','hat'],'ist'),' weggefahren.']),
+    choiceLine('s6',['Sie ',gap(['hat','ist'],'hat'),' an der Haltestelle gewartet.']),
+    choiceLine('s7',['Sie ',gap(['ist','hat'],'ist'),' zu spät angekommen.']),
+    choiceLine('s8',['Die Kollegin ',gap(['hat','ist'],'hat'),' alles erklärt.']),
+    choiceLine('s9',['Yasemin ',gap(['ist','hat'],'ist'),' bis 18 Uhr in der Klinik geblieben.']),
+   ]}},
+  {id:'reihenfolge',title:T('Alıştırma 3'),kind:'exercise',kicker:'Alıştırma 3 · Das Erzählen vorbereiten',heading:T('Hikâyeyi sıra kelimeleriyle bağla'),lead:T('Yasemin hikâyesini kendisi anlatıyor. Her satır için uygun kelimeyi seç. Satır doğru olunca Yasemin onu okur.'),
+   exercise:{type:'choice',dialogue:true,lines:[
+    choiceLine('z1',[gap(['Zuerst','Am Ende','Später'],'Zuerst'),' habe ich den Bus verpasst.'],'yasemin'),
+    choiceLine('z2',[gap(['Dann','Zuerst','Am Ende'],'Dann'),' habe ich an der Haltestelle einen Kaffee getrunken.'],'yasemin'),
+    choiceLine('z3',[gap(['Leider','Zum Glück','Zuerst'],'Leider'),' bin ich zu spät angekommen.'],'yasemin'),
+    choiceLine('z4',[gap(['Danach','Zuerst','Leider'],'Danach'),' habe ich in einem Büro gefragt.'],'yasemin'),
+    choiceLine('z5',[gap(['Zum Glück','Leider','Zuerst'],'Zum Glück'),' war die Kollegin sehr nett.'],'yasemin'),
+    choiceLine('z6',[gap(['Am Ende','Zuerst','Dann'],'Am Ende'),' war ich glücklich.'],'yasemin'),
+   ]}},
+  {id:'perfekt-schreiben',title:T('Alıştırma 4'),kind:'exercise',kicker:'Alıştırma 4 · Er ist zum Kurs gefahren.',heading:T('Perfekt’i yaz'),lead:T('Okun solundaki fiilin Partizip II biçimini yaz. Yardımcı fiil (*ist* ya da *hat*) zaten var.'),
+   exercise:{type:'gaps',lines:[
+    {text:'fahren → Er ist zum Kurs ___.',answers:[['gefahren']]},
+    {text:'trinken → Sie hat Kaffee ___.',answers:[['getrunken']]},
+    {text:'gehen → Wir sind nach Hause ___.',answers:[['gegangen']]},
+    {text:'mitbringen → Ich habe Kuchen ___.',answers:[['mitgebracht']]},
+    {text:'beginnen → Der Kurs hat um neun ___.',answers:[['begonnen']]},
+    {text:'abholen → Nikos hat mich ___.',answers:[['abgeholt']]},
+    {text:'laufen → Sie ist zur Haltestelle ___.',answers:[['gelaufen']]},
+    {text:'erklären → Die Kollegin hat alles ___.',answers:[['erklärt']]},
+    {text:'vergessen → Ich habe den Schlüssel ___.',answers:[['vergessen']]},
+    {text:'wegfahren → Der Bus ist ___.',answers:[['weggefahren']]},
+   ],say:['Er ist zum Kurs gefahren.','Sie hat Kaffee getrunken.','Wir sind nach Hause gegangen.','Ich habe Kuchen mitgebracht.','Der Kurs hat um neun begonnen.','Nikos hat mich abgeholt.','Sie ist zur Haltestelle gelaufen.','Die Kollegin hat alles erklärt.','Ich habe den Schlüssel vergessen.','Der Bus ist weggefahren.']}},
+  {id:'erzaehlt',title:T('Alıştırma 5'),kind:'exercise',kicker:'Alıştırma 5 · Erzähl doch mal!',heading:T('Yasemin, Mei’ye anlatıyor'),lead:T('Akşam Mei soruyor, Yasemin ilk iş gününü *ich* ile anlatıyor. Boşluğa dokun ve doğru biçimi seç. Satır doğru olunca Yasemin onu okur.'),
+   exercise:{type:'choice',dialogue:true,lines:[
+    {...choiceLine('y1',['So ein ',gap(['Stress','Glück','Ende'],'Stress'),'! Zuerst habe ich den Schlüssel vergessen.'],'yasemin','Wie war dein erster Arbeitstag?'),promptWho:'mei'},
+    {...choiceLine('y2',['Dann ',gap(['bin','habe'],'bin'),' ich zur Haltestelle ',gap(['gelaufen','gelauft','laufen'],'gelaufen'),'.'],'yasemin','Oh nein! Und dann?'),promptWho:'mei'},
+    choiceLine('y3',['Aber der Bus ',gap(['ist','hat'],'ist'),' weggefahren. Ich habe ihn ',gap(['verpasst','geverpasst','verpassen'],'verpasst'),'!'],'yasemin'),
+    choiceLine('y4',['Ich habe an der Haltestelle einen Kaffee ',gap(['getrunken','getrinkt','trinken'],'getrunken'),' und gewartet.'],'yasemin'),
+    choiceLine('y5',['Später ',gap(['bin','habe'],'bin'),' ich zu spät in der Klinik angekommen.'],'yasemin'),
+    {...choiceLine('y6',['Ja! Und ich habe den Namen von der Chefin ',gap(['vergessen','gevergessen','vergesst'],'vergessen'),'!'],'yasemin','Zu spät? Am ersten Tag?'),promptWho:'mei'},
+    choiceLine('y7',['Eine Kollegin hat mir alles ',gap(['erklärt','geerklärt','erklären'],'erklärt'),'.'],'yasemin'),
+    {...choiceLine('y8',[gap(['Am Ende','Zuerst','Dann'],'Am Ende'),' war ich glücklich. Die Chefin war eigentlich sehr nett.'],'yasemin','Und am Ende?'),promptWho:'mei'},
+   ]}},
+  {id:'lich-ig',title:T('Alıştırma 6'),kind:'exercise',kicker:'Alıştırma 6 · Richtig schreiben: -lich oder -ig?',heading:T('*-lich* mi, *-ig* mi?'),lead:T('Her kutuya bir harf: kelimenin sonunu tamamla. Kutuların sayısı hep aynı, ipucu vermez. Cümle tamamlanınca okunur.'),
+   exercise:{type:'gaps',cells:true,lines:[
+    {text:'Der Film war sehr langwe___.',answers:[['ilig']]},{text:'Am Ende war Yasemin glück___.',answers:[['lich']]},
+    {text:'Der Abend war sehr lu___.',answers:[['stig']]},{text:'Ich bin neugi___: Wie ist die Klinik?',answers:[['erig']]},
+    {text:'Am Sonntag ist die Stadt ganz r___.',answers:[['uhig']]},{text:'Beim Zahnarzt bin ich ängst___.',answers:[['lich']]},
+    {text:'Die Kollegin war sehr freund___.',answers:[['lich']]},{text:'Das ist sehr wic___!',answers:[['htig']]},
+   ],say:['Der Film war sehr langweilig.','Am Ende war Yasemin glücklich.','Der Abend war sehr lustig.','Ich bin neugierig: Wie ist die Klinik?','Am Sonntag ist die Stadt ganz ruhig.','Beim Zahnarzt bin ich ängstlich.','Die Kollegin war sehr freundlich.','Das ist sehr wichtig!']}},
+  {id:'akzent',title:T('Alıştırma 7'),kind:'exercise',kicker:'Alıştırma 7 · Hören Sie. Klatschen Sie.',heading:T('Vurgu ve ritim'),lead:T('Kelimeyi ellerinle alkışlayarak söyle: vurgulu hecede güçlü alkış. Sonra vurgulu heceyi seç.'),
+   exercise:{type:'quiz',items:[
+    {prompt:'gefahren',options:['ge-FAH-ren','GE-fah-ren','ge-fah-REN'],say:'gefahren'},
+    {prompt:'aufgestanden',options:['AUF-ge-stan-den','auf-GE-stan-den','auf-ge-STAN-den'],say:'aufgestanden'},
+    {prompt:'vergessen',options:['ver-GES-sen','VER-ges-sen','ver-ges-SEN'],say:'vergessen'},
+    {prompt:'weggefahren',options:['WEG-ge-fah-ren','weg-GE-fah-ren','weg-ge-FAH-ren'],say:'weggefahren'},
+    {prompt:'getrunken',options:['ge-TRUN-ken','GE-trun-ken','ge-trun-KEN'],say:'getrunken'},
+    {prompt:'abgeholt',options:['AB-ge-holt','ab-GE-holt','ab-ge-HOLT'],say:'abgeholt'},
+   ]}},
+  {id:'und-du',title:T('Alıştırma 8'),kind:'exercise',kicker:'Alıştırma 8 · Erzählen Sie Ihre Geschichte.',heading:T('Şimdi sen: kendi hikâyen'),lead:T('Kötü başlayıp iyi biten bir günü anlat (ilk iş günü, ilk kurs günü …). Sıra kelimeleriyle başla. Kalıba uyan cümle yeşil olur. Üç cümle bitince alıştırma tamam; sonra gizle ve ezberden anlat.'),
+   exercise:{type:'own',key:OWN_KEY,prompts:[
+    {question:'Was ist zuerst passiert?',pattern:ownFirst,placeholder:'Zuerst habe ich den Bus verpasst.'},
+    {question:'Und dann?',pattern:ownThen,placeholder:'Dann bin ich zu spät angekommen.'},
+    {question:'Wie war es am Ende?',pattern:ownEnd,placeholder:'Am Ende war ich glücklich.'},
+    {question:'Was war gut? Was war nicht so gut?',pattern:ownLuck,placeholder:'Zum Glück war die Chefin nett.',optional:true},
+   ]},
+   after:[{t:'note',text:T('İpucu: hikâyeni telefona kaydet. Bir hafta sonra yeniden anlat ve iki kaydı karşılaştır.')}]},
+  {id:'test',title:'Alles klar?',kind:'test',test:[
+   ['Wie ___ Sie?',['heißen','heißt','heiße'],'heißen','Wie heißen Sie?'],
+   ['Ich lerne ___ drei Monaten Deutsch.',['seit','schon','vor'],'seit','Ich lerne seit drei Monaten Deutsch.'],
+   [T('„Ich habe keine Kinder.“ – „Benim de yok.“'),['Ich auch nicht.','Ich auch.','Ich schon!'],'Ich auch nicht.','Ich auch nicht.'],
+   ['Morgen habe ich eine Prüfung. Ich bin schon ___.',['nervös','glücklich','überrascht'],'nervös','Ich bin schon nervös.'],
+   ['Ist das richtig? Ich weiß es nicht genau. Ich bin ___.',['unsicher','genervt','froh'],'unsicher','Ich bin unsicher.'],
+   ['Das war neu für mich. Das habe ich nicht ___.',['gewusst','gewisst','gekannt'],'gewusst','Das habe ich nicht gewusst.'],
+   ['Der Lehrer hat uns sehr nett ___.',['begrüßt','gebegrüßt','begrüßen'],'begrüßt','Der Lehrer hat uns sehr nett begrüßt.'],
+   ['Kannst du das wiederholen? Ich habe es nicht ___.',['verstanden','verstehen','geverstanden'],'verstanden','Ich habe es nicht verstanden.'],
+   ['___ Menschen sind im Nachbarschaftshaus willkommen.',['Alle','Niemand','Einige'],'Alle','Alle Menschen sind im Nachbarschaftshaus willkommen.'],
+   [T('*ihr*: ___ bitte das Licht aus!'),['Macht','Machen','Mach'],'Macht','Macht bitte das Licht aus!'],
+   ['Rauchen ist im Haus nicht ___.',['erlaubt','offen','sauber'],'erlaubt','Rauchen ist im Haus nicht erlaubt.'],
+   ['Sie ___ zur Haltestelle gelaufen.',['ist','hat'],'ist','Sie ist zur Haltestelle gelaufen.'],
+   ['Dann ___ sie Kaffee getrunken.',['hat','ist'],'hat','Dann hat sie Kaffee getrunken.'],
+   [T('Doğru yazım hangisi?'),['langweilig','langweilich','langweillich'],'langweilig','langweilig'],
+   [T('Doğru sıra hangisi?'),['Am Ende war ich glücklich.','Am Ende ich war glücklich.','Am Ende glücklich ich war.'],'Am Ende war ich glücklich.','Am Ende war ich glücklich.'],
+  ]},
+  {id:'konus',title:T('Konuş'),kind:'speak',lead:T('Soruyu dinle, cevabı dinle, sonra sen yüksek sesle söyle. Üç cevapta senin hikâyen var (Alıştırma 8).'),speak:[
+   {who:'mei',question:'Wie war dein erster Arbeitstag? Erzähl doch mal!',answer:'Zuerst habe ich den Bus verpasst.',own:{key:OWN_KEY,index:0,pattern:ownFirst}},
+   {who:'mei',question:'Oh nein! Und dann?',answer:'Dann bin ich zu spät angekommen.',own:{key:OWN_KEY,index:1,pattern:ownThen}},
+   {who:'nikos',question:'Und wie war es am Ende?',answer:'Am Ende war ich glücklich.',own:{key:OWN_KEY,index:2,pattern:ownEnd}},
+   {who:'rami',question:'Bist du zur Arbeit gefahren oder gelaufen?',answer:'Ich bin mit dem Bus gefahren.'},
+   {who:'aisha',question:'Was hast du am Morgen getrunken?',answer:'Ich habe einen Kaffee getrunken.'},
+   {who:'omar',question:'Was hast du am ersten Tag vergessen?',answer:'Ich habe den Schlüssel vergessen.'},
+  ]},
+  {id:'ozet',title:T('Bitti'),kind:'end',end:{
+   can:[T('Resimli bir hikâyeyi Perfekt ile anlatmak: *Zuerst hat sie den Bus verpasst.*'),T('*sein* ile *haben*’ı ayırmak: *ist gefahren · hat getrunken*'),T('Sırayla anlatmak: *zuerst · dann · danach · am Ende*'),T('*-lich* ve *-ig*’i doğru yazmak: *glücklich · neugierig*'),T('🎉 Lektion 1 *Unser neuer Kurs* bitti!')],
+   summary:T('**Kısa özet:** hareket ve durum değişimi → _ist_ (_ist gelaufen, ist aufgestanden_), geri kalan → _hat_ · sıra kelimesi 1. yerde, fiil 2. yerde: _Dann hat sie …_ · _-ig_ sonda _-ich_ gibi okunur'),
+  }},
+ ],
+};

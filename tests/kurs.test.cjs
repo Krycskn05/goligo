@@ -104,6 +104,8 @@ test('pictures: the learner\'s 3D pictures exist (640 × 480), the cover is 960 
  for(const src of Object.values(pictures.kursPic)){assert.ok(fs.existsSync('public'+src),src);assert.deepEqual(size('public'+src),[640,480],src);}
  for(const part of course.kursPartList)assert.deepEqual(size('public'+part.cover.src),[960,540],part.cover.src);
  for(const file of fs.readdirSync('public/toon/a21-lektion1'))assert.ok(used.has('/toon/a21-lektion1/'+file),file+' is used');
+ assert.ok(!fs.readdirSync('public/toon/a21-lektion1').some(file=>file.startsWith('gecici')),'the temporary cover is gone');
+ for(const word of load('kurs-a').wordsA)assert.ok(word.pic,word.de+' has its picture');
 });
 
 test('progress: kept in the browser, travels with the account as lesson a21l1; the own sentences stay on the device',()=>{

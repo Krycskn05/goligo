@@ -1,16 +1,20 @@
 /**
  * The pictures of A2.1 · Lektion 1 „Unser neuer Kurs“: the learner's 3D pictures (7 December 2026, made in ChatGPT from
- * the site portraits; clear background) live in public/toon/a21-lektion1 — the things 640 × 480, the part cover
- * 960 × 540. Pictures the learner has not made yet are missing here: their cards and quiz items show the emoji until
- * then (`kursPictureList` in the preview: cover_1a, k_geste … s_taxi). The cover is a stand-in cut from the circle of
- * chairs (`gecici-kapak-a`) until the learner's own cover comes.
+ * the site portraits, cut from their sheets) live in public/toon/a21-lektion1 — the things 640 × 480, the part cover
+ * 960 × 540. Teil A has all its pictures; the pictures of Teil B–D wait in `Claude outputs/a21-lektion1-resimler`
+ * until those parts come to the site. Rami asking his two sons uses the family picture (Rami with his sons in the park).
  */
 const own=(name:string)=>'/toon/a21-lektion1/'+name+'.webp';
 export const kursPic={
  // Teil A: words
- kurskette:own('kurskette'),essen:own('essen'),
- // Teil A: the chain game and du / ihr / Sie in real life
- ketteRami:own('kette-rami'),amt:own('amt'),cafe:own('cafe'),laden:own('laden'),
+ kurskette:own('kurskette'),geste:own('geste'),kursspaziergang:own('kursspaziergang'),erstsprache:own('erstsprache'),
+ lieblingswort:own('lieblingswort'),familie:own('familie'),essen:own('essen'),wochenende:own('wochenende'),
+ schuhgroesse:own('schuhgroesse'),plakat:own('plakat'),aufgabe:own('aufgabe'),gemeinsamkeit:own('gemeinsamkeit'),
+ // Teil A: the chain game (each one shows their hobby)
+ ketteYasemin:own('kette-yasemin'),ketteNikos:own('kette-nikos'),ketteMei:own('kette-mei'),ketteOmar:own('kette-omar'),
+ ketteAisha:own('kette-aisha'),ketteRami:own('kette-rami'),
+ // Teil A: du / ihr / Sie in real life
+ amt:own('amt'),cafe:own('cafe'),gruppe:own('gruppe'),nachbarin:own('nachbarin'),taxi:own('taxi'),laden:own('laden'),
 } as const;
-/** The part cover (960 × 540): for now the circle of chairs of the chain game. */
-export const kursCovers={a:{src:own('gecici-kapak-a'),width:960,height:540}} as const;
+/** The part cover (960 × 540): the first day of the new course, everybody greets each other. */
+export const kursCovers={a:{src:own('kapak-a'),width:960,height:540}} as const;

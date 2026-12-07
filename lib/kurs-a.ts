@@ -11,17 +11,17 @@ import {kursCovers,kursPic} from './kurs-pictures';
 /** The words of the unit (cards). */
 export const wordsA:Word[]=[
  {de:'die Kurskette',plural:'Kursketten',tr:T('kurs zinciri: sırayla tanışma oyunu'),emoji:'⛓️',pic:kursPic.kurskette},
- {de:'die Geste',plural:'Gesten',tr:T('jest, el hareketi'),emoji:'👍'},
- {de:'der Kursspaziergang',plural:'Kursspaziergänge',tr:T('kurs yürüyüşü: sınıfta dolaşıp soru sorma'),emoji:'🚶'},
- {de:'die Erstsprache',plural:'Erstsprachen',tr:T('ana dil, ilk dil'),emoji:'🗣️'},
- {de:'das Lieblingswort',plural:'Lieblingswörter',tr:T('en sevdiğin kelime'),emoji:'💛'},
- {de:'die Familie',plural:'Familien',tr:T('aile'),emoji:'👨‍👦‍👦'},
+ {de:'die Geste',plural:'Gesten',tr:T('jest, el hareketi'),emoji:'👍',pic:kursPic.geste},
+ {de:'der Kursspaziergang',plural:'Kursspaziergänge',tr:T('kurs yürüyüşü: sınıfta dolaşıp soru sorma'),emoji:'🚶',pic:kursPic.kursspaziergang},
+ {de:'die Erstsprache',plural:'Erstsprachen',tr:T('ana dil, ilk dil'),emoji:'🗣️',pic:kursPic.erstsprache},
+ {de:'das Lieblingswort',plural:'Lieblingswörter',tr:T('en sevdiğin kelime'),emoji:'💛',pic:kursPic.lieblingswort},
+ {de:'die Familie',plural:'Familien',tr:T('aile'),emoji:'👨‍👦‍👦',pic:kursPic.familie},
  {de:'das Essen',tr:T('yemek'),emoji:'🍲',pic:kursPic.essen},
- {de:'das Wochenende',plural:'Wochenenden',tr:T('hafta sonu'),emoji:'🗓️'},
- {de:'die Schuhgröße',plural:'Schuhgrößen',tr:T('ayakkabı numarası'),emoji:'👟'},
- {de:'das Plakat',plural:'Plakate',tr:T('poster, afiş'),emoji:'🪧'},
- {de:'die Aufgabe',plural:'Aufgaben',tr:T('görev'),emoji:'📋'},
- {de:'die Gemeinsamkeit',plural:'Gemeinsamkeiten',tr:T('ortak nokta'),emoji:'🤝'},
+ {de:'das Wochenende',plural:'Wochenenden',tr:T('hafta sonu'),emoji:'🗓️',pic:kursPic.wochenende},
+ {de:'die Schuhgröße',plural:'Schuhgrößen',tr:T('ayakkabı numarası'),emoji:'👟',pic:kursPic.schuhgroesse},
+ {de:'das Plakat',plural:'Plakate',tr:T('poster, afiş'),emoji:'🪧',pic:kursPic.plakat},
+ {de:'die Aufgabe',plural:'Aufgaben',tr:T('görev'),emoji:'📋',pic:kursPic.aufgabe},
+ {de:'die Gemeinsamkeit',plural:'Gemeinsamkeiten',tr:T('ortak nokta'),emoji:'🤝',pic:kursPic.gemeinsamkeit},
 ];
 /** The chain game: everybody repeats the others, then says their own name and hobby. */
 const kette=[
@@ -48,7 +48,7 @@ const ownLike=/^(am wochenende )?ich( [a-z]+)* gern( [a-z]+)*$/;
 export const partA:KursPart={
  id:'a',badge:'A',title:'Sagen wir du oder Sie?',
  lead:T('Kendini A2 düzeyinde tanıtmak, **du, ihr, Sie**, kursta hitapta anlaşmak, ortak noktaları bulmak ve soru kelimeleri: **Wie oft? Mit wem?**'),
- cover:kursCovers.a,coverAlt:T('Yeni A2 kursu: kursiyerler sandalyelerde daire şeklinde oturuyor, Omar ayakta kendini tanıtıyor'),
+ cover:kursCovers.a,coverAlt:T('Yeni A2 kursunun ilk günü: kursiyerler masada selamlaşıyor, tahtada bir hoş geldin yazısı var'),
  short:{'kurskette':T('Kurs zinciri'),'du-ihr-sie':'du, ihr, Sie?','umformen':'du ↔ Sie','dialog':T('Diyaloğu tamamla'),'satzbau':T('Cümle sırası'),'plakat':T('Poster'),'w-fragen':T('Soru kelimeleri'),'schreiben':T('Doğru yaz'),'und-du':T('Şimdi sen')},
  steps:[
   {id:'kapak',title:T('Kapak'),kind:'cover',cover:{
@@ -242,11 +242,11 @@ export const partA:KursPart={
   {id:'kurskette',title:T('Alıştırma 1'),kind:'exercise',kicker:'Alıştırma 1 · Kurskette',heading:T('Hafıza zinciri'),lead:T('Zinciri dinle: herkes önce öncekileri tekrar eder, sonra kendini tanıtır. Sonra doğru cümleyi seç: fiilin ekine dikkat!'),
    blocks:[{t:'talk',lines:kette}],
    exercise:{type:'quiz',items:[
-    {emoji:'📖',prompt:'Yasemin:',options:['Ich lese gern.','Ich lerne gern.','Ich laufe gern.']},
-    {emoji:'💃',prompt:'Das ist Nikos. Er …',options:['tanzt gern.','tanze gern.','tanzen gern.'],say:'Nikos tanzt gern.'},
-    {emoji:'🏊',prompt:'Mei: Ich …',options:['schwimme gern.','schwimmt gern.','schwimmst gern.'],say:'Ich schwimme gern.'},
-    {emoji:'🥄',prompt:'Das ist Omar. Er …',options:['kocht gern.','koche gern.','kochst gern.'],say:'Omar kocht gern.'},
-    {emoji:'🚲',prompt:'Das ist Aisha. Sie …',options:['fährt gern Fahrrad.','fahrt gern Fahrrad.','fahre gern Fahrrad.'],say:'Aisha fährt gern Fahrrad.'},
+    {pic:kursPic.ketteYasemin,emoji:'📖',prompt:'Yasemin:',options:['Ich lese gern.','Ich lerne gern.','Ich laufe gern.']},
+    {pic:kursPic.ketteNikos,emoji:'💃',prompt:'Das ist Nikos. Er …',options:['tanzt gern.','tanze gern.','tanzen gern.'],say:'Nikos tanzt gern.'},
+    {pic:kursPic.ketteMei,emoji:'🏊',prompt:'Mei: Ich …',options:['schwimme gern.','schwimmt gern.','schwimmst gern.'],say:'Ich schwimme gern.'},
+    {pic:kursPic.ketteOmar,emoji:'🥄',prompt:'Das ist Omar. Er …',options:['kocht gern.','koche gern.','kochst gern.'],say:'Omar kocht gern.'},
+    {pic:kursPic.ketteAisha,emoji:'🚲',prompt:'Das ist Aisha. Sie …',options:['fährt gern Fahrrad.','fahrt gern Fahrrad.','fahre gern Fahrrad.'],say:'Aisha fährt gern Fahrrad.'},
     {pic:kursPic.ketteRami,emoji:'🎤',prompt:'Rami: Ich …',options:['singe gern.','singt gern.','singen gern.'],say:'Ich singe gern.'},
     {prompt:T('Hafızadan: Kim bisiklete binmeyi sever?'),options:['Aisha','Mei','Rami'],say:'Aisha fährt gern Fahrrad.'},
    ]}},
@@ -254,11 +254,11 @@ export const partA:KursPart={
    exercise:{type:'quiz',items:[
     {pic:kursPic.amt,emoji:'🏛️',prompt:T('Bürgeramt’ta memur Yasemin’e soruyor:'),options:['Wo wohnen Sie?','Wo wohnst du?','Wo wohnt ihr?']},
     {pic:kursPic.cafe,emoji:'☕',prompt:T('Kafede Nikos arkadaşı Omar’a soruyor:'),options:['Was machst du am Wochenende?','Was machen Sie am Wochenende?','Was macht ihr am Wochenende?']},
-    {emoji:'👋',prompt:T('Paul kursta tüm gruba soruyor:'),options:['Wie geht es euch?','Wie geht es dir?','Wie geht es Ihnen?']},
-    {emoji:'🏢',prompt:T('Yasemin komşusu Nora’yla *Sie* ile konuşuyor:'),options:['Guten Morgen! Wie geht es Ihnen?','Guten Morgen! Wie geht es dir?','Guten Morgen! Wie geht es euch?']},
-    {emoji:'🚕',prompt:T('Aisha takside küçük bir çocuğa soruyor:'),options:['Wie heißt du?','Wie heißen Sie?','Wie heißt ihr?']},
+    {pic:kursPic.gruppe,emoji:'👋',prompt:T('Paul kursta tüm gruba soruyor:'),options:['Wie geht es euch?','Wie geht es dir?','Wie geht es Ihnen?']},
+    {pic:kursPic.nachbarin,emoji:'🏢',prompt:T('Yasemin komşusu Nora’yla *Sie* ile konuşuyor:'),options:['Guten Morgen! Wie geht es Ihnen?','Guten Morgen! Wie geht es dir?','Guten Morgen! Wie geht es euch?']},
+    {pic:kursPic.taxi,emoji:'🚕',prompt:T('Aisha takside küçük bir çocuğa soruyor:'),options:['Wie heißt du?','Wie heißen Sie?','Wie heißt ihr?']},
     {pic:kursPic.laden,emoji:'🍵',prompt:T('Mei, Hamburg’da satış görevlisi Sabine’ye soruyor:'),options:['Können Sie mir helfen?','Kannst du mir helfen?','Könnt ihr mir helfen?']},
-    {emoji:'👨‍👦‍👦',prompt:T('Rami iki oğluna soruyor:'),options:['Habt ihr Hunger?','Hast du Hunger?','Haben Sie Hunger?']},
+    {pic:kursPic.familie,emoji:'👨‍👦‍👦',prompt:T('Rami iki oğluna soruyor:'),options:['Habt ihr Hunger?','Hast du Hunger?','Haben Sie Hunger?']},
    ]}},
   {id:'umformen',title:T('Alıştırma 3'),kind:'exercise',kicker:'Alıştırma 3 · du ↔ Sie',heading:T('Soruyu diğer hitaba çevir'),lead:T('İlk sekiz soru *du*’dan *Sie*’ye, son ikisi *Sie*’den *du*’ya. Eksik kelimeyi yaz.'),
    exercise:{type:'gaps',lines:[

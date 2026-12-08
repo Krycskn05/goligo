@@ -145,3 +145,13 @@ test('Teil A → B → C → D: each part leads to the next, D ends the unit wit
  for(const words of [load('kurs-b').wordsB,load('kurs-c').wordsC,load('kurs-d').wordsD])for(const word of words)assert.ok(word.pic,word.de);
  const quiz=d.steps.find(step=>step.id==='was-passiert').exercise;assert.equal(quiz.items.length,8);assert.ok(quiz.items.every(item=>item.pic));
 });
+
+test('the teaching steps are pages of a notebook with a taped photo, handwriting and sticky notes (the learner chose „Defter notu“, 8 December 2026)',()=>{
+ assert.match(read('app/kurs-steps.tsx'),/case 'teach':return <div className="k21-note"><NotePhoto /);
+ const css=read('app/kurs.css');
+ for(const piece of ['.k21-note{','.k21-polaroid{','font-family:"Goliqo Hand"','.k21-note .l1a-note::after','.k21-note .l15-warn{','.k21-note b:not([lang])','[dir="rtl"] .k21-polaroid'])assert.ok(css.includes(piece),piece);
+ const fonts=[...css.matchAll(/url\((\/fonts\/caveat\/[^)]+\.woff2)\)/g)].map(m=>m[1]);assert.equal(fonts.length,6);
+ for(const file of fonts)assert.ok(fs.existsSync('public'+file),file);
+ assert.ok(fs.existsSync('public/fonts/caveat/OFL.txt'),'the font licence travels with the font');
+ for(const who of ['yasemin','mei','nikos','aisha','omar','rami','nora'])assert.ok(fs.existsSync(`public/toon/lektion1/${who}.webp`),who);
+});

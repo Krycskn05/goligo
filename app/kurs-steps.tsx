@@ -23,13 +23,22 @@ export function StepViewK21(props:StepProps&{kursStep:KursStep;part:PartId;badge
  const head=<><p className="kicker" lang={step.kicker&&isKursTurkish(step.kicker)?utLang(step.kicker):'de'}>{step.kicker?ut(step.kicker):''}</p><Heading>{step.heading?<Tx text={step.heading}/>:ut(step.title)}</Heading>{step.lead&&<p className="l1a-tr"><Tx text={step.lead}/></p>}</>;
  switch(step.kind){
   case 'cover':return <Cover step={step} badge={props.badge} partTitle={props.partTitle}/>;
-  case 'teach':return <>{head}<Blocks blocks={step.blocks??[]} speech={speech} sound={sound}/></>;
+  case 'teach':return <div className="k21-note"><NotePhoto id={props.part+':'+step.id}/>{head}<Blocks blocks={step.blocks??[]} speech={speech} sound={sound}/></div>;
   case 'exercise':return <ExerciseStep {...props}/>;
   case 'test':return <TestStep label={'A2.1 · Lektion 1'+props.badge+' · '+step.title} questions={step.test??[]} sayFor={i=>step.test?.[i]?.[3]??''} listen={i=>step.test?.[i]?.[4]} langOf={text=>isKursTurkish(text)?'tr':'de'} {...props}/>;
   case 'speak':return <Speak {...props}/>;
   case 'end':return <End {...props}/>;
  }
  return null;
+}
+
+/** A teaching step is a page of the learner's notebook (they chose „Defter notu“, 8 December 2026; app/kurs.css): a photo
+ * of one of the course's people is taped to it, the same person for the same step every time. */
+const noteCast=['yasemin','mei','nikos','aisha','omar','rami','nora'] as const;
+const noteName:Record<(typeof noteCast)[number],string>={yasemin:'Yasemin',mei:'Mei',nikos:'Nikos',aisha:'Aisha',omar:'Omar',rami:'Rami',nora:'Nora'};
+function NotePhoto({id}:{id:string}){
+ let hash=0;for(const ch of id)hash=(hash*31+ch.charCodeAt(0))>>>0;const who=noteCast[hash%noteCast.length];
+ return <figure className="k21-polaroid" aria-hidden="true"><img src={'/toon/lektion1/'+who+'.webp'} alt="" width={224} height={224} loading="lazy" decoding="async"/><figcaption>{noteName[who]}</figcaption></figure>;
 }
 
 /* ---------- pieces ---------- */

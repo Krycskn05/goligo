@@ -101,13 +101,16 @@ test('our own texts with the site\'s people; the teacher has no picture',()=>{
  for(const who of cast)if(who!=='paul')assert.ok(fs.existsSync(`public/toon/lektion1/${who}.webp`),who+' has a portrait and a voice');
 });
 
-test('pictures: the learner\'s 3D pictures exist (640 × 480), the cover is 960 × 540, every file is used',()=>{
+test('pictures: the learner\'s 3D pictures exist as whole squares (480 × 480), the covers are 960 × 540, every file is used',()=>{
  const pictures=load('kurs-pictures');
  const size=file=>{const b=fs.readFileSync(file);assert.equal(b.toString('ascii',0,4),'RIFF',file);const kind=b.toString('ascii',12,16);
   if(kind==='VP8X')return [1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)];if(kind==='VP8 ')return [b.readUInt16LE(26)&0x3fff,b.readUInt16LE(28)&0x3fff];
   if(kind==='VP8L'){const bits=b.readUInt32LE(21);return [(bits&0x3fff)+1,((bits>>14)&0x3fff)+1];}throw Error(file+' '+kind);};
  const used=new Set([...Object.values(pictures.kursPic),...Object.values(pictures.kursCovers).map(cover=>cover.src)]);
- for(const src of Object.values(pictures.kursPic)){assert.ok(fs.existsSync('public'+src),src);assert.deepEqual(size('public'+src),[640,480],src);}
+ for(const src of Object.values(pictures.kursPic)){assert.ok(fs.existsSync('public'+src),src);assert.deepEqual(size('public'+src),[480,480],src);}
+ assert.match(read('app/kurs-steps.tsx'),/width=\{480\} height=\{480\}/,'the pictures are drawn as squares');
+ assert.match(read('app/kurs-study.tsx'),/k21-page/);assert.match(read('app/layout.tsx'),/import "\.\/kurs\.css";/);
+ assert.match(read('app/kurs.css'),/\.k21-page img\.l1a-scene \{[^}]*aspect-ratio:1\/1/,'a quiz picture or scene is a square of its own size, no empty stripes');
  for(const part of course.kursPartList)assert.deepEqual(size('public'+part.cover.src),[960,540],part.cover.src);
  for(const file of fs.readdirSync('public/toon/a21-lektion1'))assert.ok(used.has('/toon/a21-lektion1/'+file),file+' is used');
  assert.ok(!fs.readdirSync('public/toon/a21-lektion1').some(file=>file.startsWith('gecici')),'the temporary cover is gone');

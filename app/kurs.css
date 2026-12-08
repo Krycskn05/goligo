@@ -1,0 +1,6 @@
+/* A2.1 · Lektion 1 „Unser neuer Kurs“ (app/kurs-study.tsx, app/kurs-steps.tsx): the learner's pictures are square scenes
+ * (480 × 480, the whole picture, nothing cut). A card shows them in a square frame; a quiz picture or a scene in an
+ * exercise is a rounded square of its own size, centred, with no empty stripes beside it (8 December 2026). */
+.k21-page .l5-card-pic img { aspect-ratio:1/1; object-fit:cover; }
+.k21-page img.l1a-scene { display:block; width:auto; max-width:100%; height:min(300px,76vw); max-height:none; aspect-ratio:1/1; margin:8px auto 14px; object-fit:cover; border-radius:18px; background:#f4f8fc; box-shadow:var(--soft-2,0 6px 16px rgba(28,82,130,.12)); }
+.k21-page img.l5-quiz-pic { height:min(250px,64vw); }

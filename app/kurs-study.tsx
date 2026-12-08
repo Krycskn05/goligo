@@ -118,7 +118,7 @@ function KursLesson({language,onLanguage,guest}:{language:StudyLanguage;onLangua
   <a className="skip-link" href="#l5-main">{vaultText(language,'skipContent')}</a>
   <SiteHeader language={language} languages={studyLanguages} onLanguage={value=>{if(isStudyLanguage(value)){speech.stop();onLanguage(value);}}} homeHref="/konular?level=A2.1" homeLabel={c(language,'catalogTitle')} guest={guest}/>
   <div className="work-layout site-layout">{!(design&&step)&&<SiteMenuAside language={language} current="units"/>}
-  <main id="l5-main" className="object-page housing-page l1a-page l15-page l2-page l5-page" lang={language} dir={dir}>
+  <main id="l5-main" className="object-page housing-page l1a-page l15-page l2-page l5-page k21-page" lang={language} dir={dir}>
    {guest&&<GuestBanner language={language} back={KURS_PATH}/>}
    {language!=='tr'&&!hasUnitPack(language)&&turkishNote[language]&&<p className="object-alert l12-language-note" lang={language} dir={dir}>{turkishNote[language]}</p>}
    {speech.warning&&<p className="object-alert" role="status">{language==='tr'?speech.warning:vaultText(language,'audioWarning')}</p>}

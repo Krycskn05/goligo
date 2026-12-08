@@ -37,7 +37,7 @@ export function StepViewK21(props:StepProps&{kursStep:KursStep;part:PartId;badge
 function Cell({text}:{text:string}){return isKursTurkish(text)?<Tx text={text}/>:<span lang="de" dir="ltr"><Art de={text}/></span>;}
 /** A picture of a thing, or its emoji while the picture is still to be made. */
 function Thing({pic,emoji,alt,className}:{pic?:string;emoji?:string;alt:string;className?:string}){
- return pic?<img className={className} src={pic} alt={alt} width={640} height={480} loading="lazy" decoding="async"/>:<span className={'l5-emoji '+(className??'')} role="img" aria-label={alt}>{emoji}</span>;
+ return pic?<img className={className} src={pic} alt={alt} width={480} height={480} loading="lazy" decoding="async"/>:<span className={'l5-emoji '+(className??'')} role="img" aria-label={alt}>{emoji}</span>;
 }
 /** The word cards: a picture (or emoji), the word with its article and plural, the meaning; a tap reads singular and plural. */
 function Cards({words,speech}:{words:readonly Word[];speech:Speech}){

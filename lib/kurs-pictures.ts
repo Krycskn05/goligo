@@ -1,7 +1,8 @@
 /**
  * The pictures of A2.1 · Lektion 1 „Unser neuer Kurs“: the learner's 3D pictures (7 December 2026, made in ChatGPT from
- * the site portraits, cut from their sheets) live in public/toon/a21-lektion1 — the things 640 × 480, the part covers
- * 960 × 540. Teil A's pictures have plain names (geste, taxi …), Teil B–D's start with their part (b-nervoes, c-haus,
+ * the site portraits, cut from their sheets) live in public/toon/a21-lektion1 — square scenes of 480 × 480, the whole
+ * picture with nothing cut (the learner asked, 8 December 2026: no heads cut off, no empty stripes beside a picture;
+ * app/kurs.css shows them as rounded squares), the part covers 960 × 540. Teil A's pictures have plain names (geste, taxi …), Teil B–D's start with their part (b-nervoes, c-haus,
  * d-regen …). Rami asking his two sons uses the family picture (Rami with his sons in the park).
  */
 const own=(name:string)=>'/toon/a21-lektion1/'+name+'.webp';

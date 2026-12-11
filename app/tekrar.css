@@ -1,0 +1,15 @@
+/* Günlük tekrar (app/tekrar-study.tsx, the learner asked, 11 December 2026): no pictures — a day is a calendar leaf with
+ * its month on a red band and the day of the month in handwriting (the notebook's "Goliqo Hand", app/kurs.css). The
+ * notes use the notebook pages of A2.1 Lektion 1 (.k21-note); this file only draws the leaves and the list of days. */
+.tk-cal{display:inline-flex;flex-direction:column;align-items:stretch;width:62px;min-width:62px;overflow:hidden;border-radius:12px;background:#fffdf6;box-shadow:inset 0 0 0 2px #efe6cf,0 6px 12px rgba(28,82,130,.13);text-align:center;transform:rotate(-2deg)}
+.tk-cal small{display:block;padding:2px 4px;background:#e03131;color:#fff;font-size:11.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1.5}
+.tk-cal b{display:block;padding:4px 0 6px;font-family:"Goliqo Hand","Segoe Print","Bradley Hand",cursive;font-size:34px;font-weight:700;line-height:1;color:#1b2b45}
+.lb-toc-row:nth-child(even) .tk-cal{transform:rotate(2deg)}
+.tk-cal.large{width:150px;min-width:150px;margin:6px auto;border-radius:18px;transform:rotate(-3deg)}
+.tk-cal.large small{font-size:17px;padding:5px 6px}
+.tk-cal.large b{font-size:88px;padding:10px 0 16px}
+.tk-photo{display:grid;place-items:center;padding:18px 10px 20px;background:#fffdf6}
+.tk-days .lb-toc-open{grid-template-columns:auto minmax(0,1fr) auto}
+.tk-days .lb-toc-row>.progress-meter{margin-inline-start:76px}
+.tk-when{font-size:13px;font-weight:700;color:var(--ink-2,#5b7590);text-transform:capitalize}
+@media (prefers-reduced-motion:reduce){.tk-cal,.tk-cal.large,.lb-toc-row:nth-child(even) .tk-cal{transform:none}}

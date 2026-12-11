@@ -57,6 +57,8 @@ for(const text of load('familie-course').familieSpeechTexts())add(text);
 for(const text of load('alltag-course').alltagSpeechTexts())add(text);
 // A2.1 · Lektion 1 „Unser neuer Kurs“ (Teil A): du / ihr / Sie, seit, sich einigen, vergleichen, W-Fragen.
 for(const text of load('kurs-course').kursSpeechTexts())add(text);
+// Günlük tekrar (the learner's course days: Das Datum, W-Fragen, Indirekte Fragen …): notes, exercises, tests and Konuş.
+for(const text of load('tekrar-course').tekrarSpeechTexts())add(text);
 // A1 sınavı – Hören (10 exams): every line of the short talks, announcements and phone messages.
 for(const text of load('a1-exam-hoeren').a1ExamSpeechTexts())add(text);
 // "Konuş" (the AI role plays): the partners' opening lines and the phrases to try.

@@ -80,7 +80,7 @@ test('"İlerlememi sıfırla" (3 November 2026): removals newer than every chang
 
 test('every lesson page reads progress from another device again; the sync and the letter row run on every page',()=>{
  const layout=read('app/layout.tsx');assert(layout.includes('<LetterBar/><LessonSync/>'));
- for(const [file,lesson,component] of [['app/willkommen-study.tsx','l1','WillkommenLesson'],['app/stadt-study.tsx','l15','StadtLesson'],['app/berufe-study.tsx','l2','BerufeLesson'],['app/ausbildung-study.tsx','l12','AusbildungLesson'],['app/ausbildung-hoeren.tsx','l12','HoerenPage'],['app/orte-study.tsx','l3','OrteLesson'],['app/familie-study.tsx','l4','FamilieLesson'],['app/alltag-study.tsx','l5','AlltagLesson'],['app/kurs-study.tsx','a21l1','KursLesson']]){
+ for(const [file,lesson,component] of [['app/willkommen-study.tsx','l1','WillkommenLesson'],['app/stadt-study.tsx','l15','StadtLesson'],['app/berufe-study.tsx','l2','BerufeLesson'],['app/ausbildung-study.tsx','l12','AusbildungLesson'],['app/ausbildung-hoeren.tsx','l12','HoerenPage'],['app/orte-study.tsx','l3','OrteLesson'],['app/familie-study.tsx','l4','FamilieLesson'],['app/alltag-study.tsx','l5','AlltagLesson'],['app/kurs-study.tsx','a21l1','KursLesson'],['app/tekrar-study.tsx','tekrar','TekrarLesson']]){
   const code=read(file);assert(code.includes(`useSyncVersion('${lesson}')`),file);assert(code.includes(`<${component} key={synced}`),file);
  }
  const units=read('app/category-study.tsx');assert.equal((units.match(/\},\[course,home,seen\]\);/g)||[]).length,8,'the unit cards (Lektion 1, 2, 3, 4, 5, 12, 15 and A2.1 Lektion 1) read again (the continue card is gone, 3 November 2026)');

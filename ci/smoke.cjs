@@ -421,6 +421,17 @@ async function languageFlow(browser) {
     await page.waitForTimeout(800);
     record("A2.1 Lektion 1" + teil.toUpperCase() + ": resimli kelime kartlari (" + cards + " kart)", (await page.locator("[data-l5-step='karten'] .l2-job").count()) === cards && (await page.locator("[data-l5-step='karten'] .l2-job img").count()) === cards, "");
   }
+  // Gunluk tekrar (11 Aralik 2026): menude kendi baglantisi, gunler en yenisi ustte (takvim yapragi), bir gunun notlari defter sayfasi ve dort sekme.
+  await visit(page, "/gunluk-tekrar", "03n-gunluk-tekrar.png", errors);
+  record("Gunluk tekrar: 3 gun (en yenisi ustte), takvim yapraklari ve menu baglantisi",
+    (await page.locator(".tk-days .lb-toc-row button.lb-toc-open").count()) === 3 && (await page.locator(".tk-days .lb-toc-row").first().getAttribute("data-tk-day")) === "2026-12-11" && (await page.locator(".tk-days .tk-cal").count()) === 3 && (await page.locator("[data-menu-review][aria-current='page']").count()) >= 1, "");
+  await page.goto(BASE + "/gunluk-tekrar?gun=2026-12-11&adim=formel", { waitUntil: "networkidle", timeout: 90000 });
+  await page.waitForTimeout(800);
+  await page.screenshot({ path: path.join(OUT, "03o-gunluk-tekrar-notlar.png"), fullPage: false });
+  record("Gunluk tekrar 11.12.: notlar defter sayfasinda, dort sekme", (await page.locator("[data-tk-step='formel'] .k21-note").count()) === 1 && (await page.locator("#l1a-tabs .l12-step").count()) === 4, "");
+  await page.goto(BASE + "/gunluk-tekrar?gun=2026-12-09&adim=ordinal", { waitUntil: "networkidle", timeout: 90000 });
+  await page.waitForTimeout(800);
+  record("Gunluk tekrar 09.12.: Alistirma 1 (sira sayisi, uc secenek)", (await page.locator("[data-tk-step='ordinal'] .l1a-opt").count()) === 3, "");
   // A1 sinavi (9 Kasim 2026; Schreiben 11 Kasim 2026): 10 sinav, her birinde Hören, Lesen ve Schreiben kagidi; kagit Teil 1 ile aciliyor.
   await visit(page, "/a1-sinavi", "03l-a1-sinavi.png", errors);
   record("A1 sinavi: 10 sinav, 30 kagit (Hören + Lesen + Schreiben) acik",

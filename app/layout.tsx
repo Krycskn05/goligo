@@ -15,6 +15,7 @@ import "./orte.css";
 import "./familie.css";
 import "./alltag.css";
 import "./kurs.css";
+import "./tekrar.css";
 import "./notebook.css";
 import "./lesson-book.css";
 import "./home-tour.css";

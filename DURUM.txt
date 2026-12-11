@@ -1,0 +1,1 @@
+durum=basarili-degisiklik-yok calisma=48761432128 commit=7e8284d85daa79ac9fa1cf159e5df4d1289266e1 tarih=2026-12-11 11:04

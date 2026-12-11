@@ -1,0 +1,351 @@
+{
+ "started": "2026-12-11 10:12 UTC",
+ "settings": "supertonic3-de-speed0.92-steps10-v1",
+ "texts": 7217,
+ "voices": {
+  "F1": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1158,
+    "seconds": 55.5
+   },
+   "rendered": 202,
+   "seconds": 302.4,
+   "median_pitch_hz": 185.3,
+   "asr": [
+    {
+     "text": "Können Sie mir bitte sagen, wie viel ein Kaffee kostet?",
+     "heard": "Können Sie mir bitte sagen, wie viel ein Kaffee kostet.",
+     "score": 1.0
+    },
+    {
+     "text": "Ich koche heute eine Suppe.",
+     "heard": "Ich koche heute eine Suppe.",
+     "score": 1.0
+    },
+    {
+     "text": "Sie suchen den Bahnhof. Fragen Sie eine Frau auf der Straße.",
+     "heard": "Sie suchen den Bahnhof, fragen Sie eine Frau auf der Straße.",
+     "score": 1.0
+    }
+   ],
+   "asr_mean": 1.0,
+   "available": 7217
+  },
+  "F2": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1151,
+    "seconds": 59.8
+   },
+   "rendered": 202,
+   "seconds": 298.3,
+   "median_pitch_hz": 214.6,
+   "asr": [
+    {
+     "text": "der einundzwanzigste Zweite zweitausend",
+     "heard": "der 21.2.2000.",
+     "score": 0.143
+    },
+    {
+     "text": "Hast du eine Ahnung, warum der Lehrer heute zu spät kommt?",
+     "heard": "Hast du eine Ahnung, warum der Lehrer heute zu spät kommt?",
+     "score": 1.0
+    },
+    {
+     "text": "Heute ist Mittwoch, der neunte Zwölfte.",
+     "heard": "Heute ist Mittwoch der 9.12.",
+     "score": 0.746
+    }
+   ],
+   "asr_mean": 0.63,
+   "available": 7217
+  },
+  "F3": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1157,
+    "seconds": 40.4
+   },
+   "rendered": 202,
+   "seconds": 291.0,
+   "median_pitch_hz": 176.8,
+   "asr": [
+    {
+     "text": "Wie spät ist es?",
+     "heard": "Wie spät ist es?",
+     "score": 1.0
+    },
+    {
+     "text": "Ich esse im Hasır-Restaurant.",
+     "heard": "Ich esse im Hasier-Restaurant.",
+     "score": 0.947
+    },
+    {
+     "text": "Morgen ist Freitag, der elfte Zwölfte zweitausendsechsundzwanzig.",
+     "heard": "Morgen ist Freitag, der 11.12.20026.",
+     "score": 0.518
+    }
+   ],
+   "asr_mean": 0.822,
+   "available": 7217
+  },
+  "F4": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1161,
+    "seconds": 74.2
+   },
+   "rendered": 202,
+   "seconds": 308.6,
+   "median_pitch_hz": 201.8,
+   "asr": [
+    {
+     "text": "Wo arbeitet Rami jetzt?",
+     "heard": "Wo arbeite drami jetzt?",
+     "score": 0.955
+    },
+    {
+     "text": "Hast du eine Frage zum Kurs?",
+     "heard": "Hast du eine Frage zum Kurs?",
+     "score": 1.0
+    },
+    {
+     "text": "Wer hat heute Geburtstag?",
+     "heard": "Wir hatten heute Geburtstag.",
+     "score": 0.902
+    }
+   ],
+   "asr_mean": 0.952,
+   "available": 7217
+  },
+  "F5": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1166,
+    "seconds": 58.6
+   },
+   "rendered": 202,
+   "seconds": 302.0,
+   "median_pitch_hz": 164.9,
+   "asr": [
+    {
+     "text": "Ich würde gerne wissen, warum du Deutsch lernst. Für die Arbeit?",
+     "heard": "Ich würde gerne wissen, warum du Deutsch lernst, für die Arbeit.",
+     "score": 1.0
+    },
+    {
+     "text": "Gestern war Mittwoch.",
+     "heard": "Gestern war Mittwoch.",
+     "score": 1.0
+    },
+    {
+     "text": "Ich bin im Kino.",
+     "heard": "Ich bin im Kino.",
+     "score": 1.0
+    }
+   ],
+   "asr_mean": 1.0,
+   "available": 7217
+  },
+  "M1": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1170,
+    "seconds": 43.5
+   },
+   "rendered": 202,
+   "seconds": 288.7,
+   "median_pitch_hz": 130.1,
+   "asr": [
+    {
+     "text": "Wann beginnt der Kurs? – Um neun Uhr.",
+     "heard": "Wann beginnt der Kurs? Um 9 Uhr.",
+     "score": 0.918
+    },
+    {
+     "text": "Und wo wohnst du jetzt?",
+     "heard": "Und wo wohnst du jetzt?",
+     "score": 1.0
+    },
+    {
+     "text": "Heute ist Donnerstag, der zehnte Zwölfte.",
+     "heard": "Heute ist Donnerstag der 10.12.",
+     "score": 0.762
+    }
+   ],
+   "asr_mean": 0.893,
+   "available": 7217
+  },
+  "M2": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1172,
+    "seconds": 52.2
+   },
+   "rendered": 202,
+   "seconds": 292.2,
+   "median_pitch_hz": 100.9,
+   "asr": [
+    {
+     "text": "Ich wüsste gerne, wann der Kurs anfängt.",
+     "heard": "Ich wüsste gerne wann der Kurs anfängt.",
+     "score": 1.0
+    },
+    {
+     "text": "Ich esse heute im Restaurant.",
+     "heard": "Ich ersehlt dem Rest doch an.",
+     "score": 0.607
+    },
+    {
+     "text": "Wie viele Hunde haben Sie zu Hause?",
+     "heard": "Wie viele Hunde haben Sie zu Hause?",
+     "score": 1.0
+    }
+   ],
+   "asr_mean": 0.869,
+   "available": 7217
+  },
+  "M3": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1165,
+    "seconds": 55.8
+   },
+   "rendered": 202,
+   "seconds": 285.5,
+   "median_pitch_hz": 93.9,
+   "asr": [
+    {
+     "text": "Und übermorgen?",
+     "heard": "und übermorgen.",
+     "score": 1.0
+    },
+    {
+     "text": "Heute Abend koche ich eine Suppe.",
+     "heard": "Heute Abend koche ich in der Suppe.",
+     "score": 0.939
+    },
+    {
+     "text": "Wir gehen am Abend ins Kino.",
+     "heard": "Beginn am Abend ins Kino.",
+     "score": 0.784
+    }
+   ],
+   "asr_mean": 0.908,
+   "available": 7217
+  },
+  "M4": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1162,
+    "seconds": 44.5
+   },
+   "rendered": 202,
+   "seconds": 280.2,
+   "median_pitch_hz": 123.2,
+   "asr": [
+    {
+     "text": "Ich frage mich, wen Mei zur Party einlädt.",
+     "heard": "Ich frage mich, wenn Mai zur Party einlädt.",
+     "score": 0.963
+    },
+    {
+     "text": "Ich würde gerne wissen, warum du mich nicht angerufen hast.",
+     "heard": "Ich würde gerne wissen, warum du mich nicht angerufen hast.",
+     "score": 1.0
+    },
+    {
+     "text": "der achte",
+     "heard": "Der Achte",
+     "score": 1.0
+    }
+   ],
+   "asr_mean": 0.988,
+   "available": 7217
+  },
+  "M5": {
+   "rate": 44100,
+   "times": {
+    "measured": 194,
+    "words": 1203,
+    "placed": 1173,
+    "seconds": 46.0
+   },
+   "rendered": 202,
+   "seconds": 294.5,
+   "median_pitch_hz": 85.0,
+   "asr": [
+    {
+     "text": "achte, achtzehnte, achtundzwanzigste",
+     "heard": "8, 8, 10, 8, und 20.",
+     "score": 0.162
+    },
+    {
+     "text": "Wo arbeitet Rami jetzt?",
+     "heard": "Wo arbeitet Rami jetzt?",
+     "score": 1.0
+    },
+    {
+     "text": "Heute Abend koche ich eine Suppe.",
+     "heard": "Heute Abend koche ich eine Suppe.",
+     "score": 1.0
+    }
+   ],
+   "asr_mean": 0.721,
+   "available": 7217
+  }
+ },
+ "errors": [],
+ "package": "1.3.1",
+ "init_signature": "(self, model: 'str' = 'supertonic-3', model_dir: 'Optional[Union[Path, str]]' = None, auto_download: 'bool' = True, intra_op_num_threads: 'Optional[int]' = None, inter_op_num_threads: 'Optional[int]' = None)",
+ "init_used": {
+  "model": "supertonic-3",
+  "auto_download": true
+ },
+ "synthesize_signature": "(text: 'str', voice_style: 'Style', total_steps: 'int' = 8, speed: 'float' = 1.05, max_chunk_length: 'Optional[int]' = None, silence_duration: 'float' = 0.3, lang: 'Optional[str]' = None, verbose: 'bool' = False) -> 'tuple[np.ndarray, np.ndarray]'",
+ "times_model": "base",
+ "ready_voices": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5"
+ ],
+ "times_voices": [
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "M1",
+  "M2",
+  "M3",
+  "M4",
+  "M5"
+ ],
+ "finished": "2026-12-11 11:01 UTC"
+}
